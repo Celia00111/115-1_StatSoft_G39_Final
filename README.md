@@ -1,6 +1,6 @@
 # 投胎模擬器
 
-115-1 程式設計與統計軟體｜期末專題｜組別：＿＿
+115-1 程式設計與統計軟體｜期末專題｜組別：G0?
 
 以清代（康、雍、乾）為背景的機率人生遊戲，將朝代、性別、年齡與階級設為變因，通過抽樣與模擬，比較不同設定與選擇策略下的結局分布。
 
@@ -9,8 +9,8 @@
 （機率尚未完成歷史考證，結果僅為模型內部比較，不代表歷史真實。）
 
 ## 快速連結
-- [工作清單（Issues）](../../issues)　｜　[里程碑與進度](../../milestones)
-- [會議紀錄](docs/)　｜　[資料夾說明](#資料夾說明)
+
+[工作清單(Issues)](../../issues)｜[程式碼與資料](#資料夾說明)｜[如何執行](#如何執行)
 
 ## 成員與分工
 | 工作角色 | 負責人 | 查證人 |
@@ -30,42 +30,85 @@
 | 12/27 23:59 | 個人反思 |
 
 ## 目前進度
-- [x] 選定題目與朝代設計
-- [x] 第一次遊戲試跑
-- [ ] 歷史考證與機率校正
-- [ ] 基準方法與第一個驗證案例（12/03）
-- [ ] AI workflow 圖與 skill
-- [ ] 網站、報告、簡報、影片
 
-## 怎麼執行
-**環境：** R 版本 ＿＿、Python 版本 ＿＿（需要 pandas、matplotlib）。亂數種子：＿＿。
-
-**步驟：**
-1. **準備資料表（Excel → CSV）**
-   把 Excel 的六張表（eras、roles、traits_pool、events、choices、endings）各自另存為 UTF-8 的 CSV，放進 `data/`。
-2. **檢核參數表（Python）**
-用 VS Code 打開 `python/check_tables.py`。
-按「執行」（綠色三角形）。
-看輸出：每一行會寫「通過」或「問題」。最後一行出現「共發現 0 個問題」就表示表格沒問題；有「問題」的那一行會說是哪張表、哪裡不對，回 Excel 修正後再執行一次。
-3. **（R）抽樣身世並跑遊戲**
-   開啟 `R/＿＿.R` 並執行，會輸出：
-   - `data/identities.csv`（抽到的朝代、身世、特質）
-   - `outputs/game_log.csv`（每局的選擇與結局）
-4. **（Python）讀 R 的輸出，檢核並畫圖**
-   執行 `python python/＿＿.py`，會輸出圖表到 `outputs/`（例如各結局比例、男女死亡比例、三朝比較）。
-
-**最小示例：** 輸入 `data/` 六個 CSV；預期輸出 `outputs/` 內的圖與 `game_log.csv`；大約執行時間：＿＿。
-
-**已知問題：** 部分機率尚未做歷史考證，結果僅為模型內部比較。
+- [x] 決定主題與朝代變因
+- [x] Excel 變因表(6 張)
+- [x] R 第二版遊戲(`play_game()`、`run_batch_sim()`)
+- [ ] 機率依史料校正與出處標註
+- [ ] Python 檢核與圖表
+- [ ] 基準方法與策略比較
+- [ ] 報告、簡報、影片
 
 ## 資料夾說明
-| 資料夾 | 內容 |
+
+| 位置 | 放什麼 |
 |---|---|
-| R/ | R 程式（抽樣、遊戲、分析） |
-| python/ | Python 程式（讀檔、檢核、圖表） |
-| data/ | 變因表與資料（含來源與下載日期） |
-| outputs/ | 圖表與結果 |
-| docs/ | 提案、會議紀錄、AI 使用紀錄、資料字典 |
+| `data/v2.0/` | 遊戲的 6 張資料表(`*_2.0.csv`) |
+| `game_v2.0.R` | R 遊戲與批次模擬程式 |
+| `python/` | Python 檢核與畫圖 |
+| `output/` | 批次模擬產生的圖與表 |
+| `docs/` | 會議記錄、AI 使用紀錄、分工表 |
+| `report/` | 期末報告(Word 與 PDF) |
+| `slides/` | 期末簡報(PPTX 與 PDF) |
+| `media/` | 影片連結、字幕與文字稿 |
+
+## 如何執行
+
+### 事前準備(只做一次)
+1. 安裝 R 與 RStudio。
+2. 在本頁按綠色 **Code → Download ZIP**,下載後**解壓縮**(Windows:右鍵 → 全部解壓縮;Mac:連點兩下)。
+3. 打開解壓縮後的資料夾,確認看得到 `data/v2.0/`,裡面有 6 個檔案:
+   `eras_2.0.csv`、`roles_2.0.csv`、`traits_pool_2.0.csv`、`events_2.0.csv`、`choices_2.0.csv`、`endings_2.0.csv`
+
+### 步驟 1:設定工作資料夾
+1. 打開 RStudio,選單 **Session → Set Working Directory → Choose Directory**。
+2. 選到專案資料夾(也就是 `data` 的上一層)。
+3. 在 Console 輸入 `list.files("data/v2.0")`,應該看到上面 6 個檔案;若出現 `character(0)`,代表選錯資料夾。
+
+### 步驟 2:載入遊戲程式
+1. 在 RStudio 開啟 `game_v2.0.R`。
+2. 按 **Source**(或 Ctrl+Shift+S)。
+3. Console 沒有紅字就是成功;這一步只載入函式,不會開始遊戲。
+
+### 步驟 3A:自己玩一局
+1. 在 Console 輸入 `play_game()` 後按 Enter。
+2. 輸入性別(M 或 F,留白則隨機),之後每關輸入 `A`(激進)或 `B`(保守)。
+3. 跑完 8 關後顯示結局。
+
+### 步驟 3B:批次模擬
+1. 先小量測試:`res <- run_batch_sim(n_sim = 1000, save_csv = TRUE)`
+2. 成功時,Console 最後會出現「完成!v2.0 圖表已輸出至 output/v2.0/ 資料夾」。
+3. 正式跑:`res <- run_batch_sim(n_sim = 10000, seed = 2026, save_csv = TRUE)`
+   - `seed` 固定,別人重跑才會得到相同結果。
+
+### 步驟 4:查看結果(在 `output/v2.0/`)
+
+| 檔案 | 內容 |
+|---|---|
+| `table0_opening_tier_summary.csv` | 開局階級分布 |
+| `table1_policy_summary.csv` | 激進、保守、隨機三種策略的結局比較 |
+| `table2_era_summary.csv` | 康雍乾三朝比較 |
+| `table3_tier_gender_summary.csv` | 階級 × 性別 |
+| `table4_choice_sensitivity.csv` | 各選項期望加減分 |
+| `table5_round_dropout.csv` | 各關淘汰比例 |
+| `plot0` 到 `plot5` 的 `.png` | 對應的圖 |
+
+### 步驟 5:Python 檢核與畫圖
+(待補,Python 部分定案後補上)
+
+### 常見錯誤
+
+| 看到的訊息 | 原因 | 怎麼辦 |
+|---|---|---|
+| 找不到檔案 / cannot open file | 工作資料夾選錯 | 重做步驟 1 |
+| could not find function "play_game" | 還沒 Source | 重做步驟 2 |
+
+
+## 參數與資料說明
+
+- 參數分兩類:「史料+出處」與「設計假設」。尚未查證的一律視為設計假設。
+- 機率尚未完成歷史考證,詳見 `docs/`。
+
 
 ## 協作規則
 1. 每項工作都有 Issue，認領後再做；完成後在 Issue 貼連結，由查證人留言確認再關閉。
