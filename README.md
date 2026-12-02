@@ -53,6 +53,22 @@
 | `slides/` | 期末簡報(PPTX 與 PDF) |
 | `media/` | 影片連結、字幕與文字稿 |
 
+## 環境與預期結果
+
+- 作業系統:＿＿(例如 Windows 11)
+- R 版本:＿＿(在 RStudio 的 Console 輸入 `R.version.string` 可查)
+- Python 版本:＿＿(在終端機輸入 `python --version` 可查)
+- 隨機種子:`seed = 2026`;模擬次數:每種策略 10000 局
+- 預期結果:執行 `run_batch_sim(n_sim = 1000, save_csv = TRUE)` 約需 ＿＿ 秒,產生 table0 到 table5 與 plot0 到 plot5
+- 說明:相同 seed 在同一台電腦重跑,結果應一致;R 與 Python 的亂數不同,不能逐局比對
+
+## 已知問題
+
+- 機率尚未完成歷史考證
+- `traits_pool` 的機率加總目前不是 1(程式會自動正規化)
+- 性別比例 0.51/0.49 寫在程式裡,是設計假設
+- 三種策略使用不同亂數種子,比較時有抽樣誤差
+
 ## 如何執行
 
 ### 事前準備(只做一次)
