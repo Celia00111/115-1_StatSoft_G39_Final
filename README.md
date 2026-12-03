@@ -56,12 +56,17 @@
 
 ## 環境與預期結果
 
-- 作業系統:＿＿(例如 Windows 11)
-- R 版本:＿＿(在 RStudio 的 Console 輸入 `R.version.string` 可查)
-- Python 版本:＿＿(在終端機輸入 `python --version` 可查)
-- 隨機種子:`seed = 2026`;模擬次數:每種策略 10000 局
-- 預期結果:執行 `run_batch_sim(n_sim = 1000, save_csv = TRUE)` 約需 ＿＿ 秒,產生 table0 到 table5 與 plot0 到 plot5
-- 說明:相同 seed 在同一台電腦重跑,結果應一致;R 與 Python 的亂數不同,不能逐局比對
+| 項目 | Windows | Mac |
+|---|---|---|
+| 作業系統版本 | ＿＿(例如 Windows 11) | ＿＿(例如 macOS 15) |
+| R 版本 | ＿＿ | ＿＿ |
+| Python 版本 | ＿＿ | ＿＿ |
+| 測試者 | ＿＿ | ＿＿ |
+| 執行時間(`n_sim = 1000`) | 約 ＿＿ 秒 | 約 ＿＿ 秒 |
+
+- 隨機種子:`seed = 2026`(三種策略分別使用 seed + 100、+200、+300);模擬次數:每種策略 10000 局
+- 預期結果:`run_batch_sim(n_sim = 1000, save_csv = TRUE)` 產生 table0 到 table5 與 plot0 到 plot5
+- 說明:相同 seed 在同一台電腦重跑結果一致;不同作業系統的結果理論上相同,但若有差異,請記錄在「已知問題」
 
 ## 已知問題
 
