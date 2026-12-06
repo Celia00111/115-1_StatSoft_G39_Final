@@ -53,7 +53,7 @@ Repo 網址:https://github.com/Celia00111/115-1_StatSoft_G0-_Final
 | `output/` | R 跑出的圖與表 |
 | `report/` | 報告 |
 | `slides/` | 簡報 |
-| `media/` | 影片連結、字幕、文字稿 |
+| `video/` | 影片連結、字幕、文字稿 |
 
 **檔名規則**:用英文、數字、底線。不要有空格或特殊符號。
 
