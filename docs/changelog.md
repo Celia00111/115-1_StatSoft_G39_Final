@@ -4,4 +4,4 @@
 |---|---|---|---|---|---|
 | ＿/＿ | v1.0 | 第一版遊戲 | | | |
 | ＿/＿ | v2.0 | | | | |
-| 12/09 | v3.0 | 清除 endings_3.0.csv 的 11 列空白、events_3.0.csv 的空欄 | Python 檢核發現空值，不影響模擬結果 | data/v3.0/endings_3.0.csv、events_3.0.csv | 謝佳渝 |
+| 12/09 | v3.0 | 清除 endings_3.0.csv 的 11 列空白、events_3.0.csv 的空欄；重跑R結果不變 | Python 檢核發現空值，不影響模擬結果 | data/v3.0/endings_3.0.csv、events_3.0.csv | 謝佳渝 |
