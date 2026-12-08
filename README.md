@@ -118,8 +118,6 @@
 
 ## 如何執行
 
-> 以下步驟以「完全沒用過這個專案的人」為對象，所有路徑都用相對路徑，不需要改程式碼。
-
 ### 事前準備(只做一次)
 1. 安裝 R 與 RStudio。
 2. 在本頁按綠色 **Code → Download ZIP**，下載後**完整解壓縮**（Windows：右鍵 → 全部解壓縮；Mac：連點兩下）。**不要**直接在 ZIP 預覽視窗裡打開檔案，會找不到專案資料夾。
@@ -131,7 +129,7 @@
 檢查 `data/v3.0/` 的 6 張 CSV：有沒有空白或缺漏、機率加總是否為 1、選項 A/B 是否成對。
 
 1. 打開 RStudio，選單 **Session → Restart R**。
-2. **Session → Set Working Directory → Choose Directory**，選到專案資料夾（`data` 的上一層）。
+2. **Session → Set Working Directory → Choose Directory**，選到專案資料夾（`data` 等資料夾的上一層）。
 3. 在 Console 輸入：
 ```r
 reticulate::source_python("R script/v3.0.py")
