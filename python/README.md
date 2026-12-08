@@ -1,1 +1,1 @@
-python檢核與畫圖
+python檢核
