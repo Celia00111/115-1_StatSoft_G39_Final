@@ -45,22 +45,22 @@
 - [ ] 歷史考證（資料表新增「歷史考證」欄）
 - [ ] 報告、簡報、影片
 
-
 ## 資料夾說明
 
 | 位置 | 放什麼 |
 |---|---|
-| `data/v1.0/` | 第一版遊戲的 6 張資料表(`*_1.0.csv`) |
-| `data/v2.0/` | 第二版遊戲的 6 張資料表(`*_2.0.csv`) |
-| `game_v2.0.R` | R 遊戲程式 |
-| `python/` | Python |
-| `output/` | 批次模擬產生的圖與表 |
-| `docs/` | 會議記錄、AI 使用紀錄、分工表 |
-| `report/` | 期末報告(Word 與 PDF) |
-| `slides/` | 期末簡報(PPTX 與 PDF) |
+| `data/v1.0/` | 第一版遊戲的 6 張資料表（`*.csv`） |
+| `data/v2.0/` | 第二版遊戲的 6 張資料表（`*_2.0.csv`） |
+| `data/v3.0/` | 第三版（最終版）遊戲的 6 張資料表（`*_3.0.csv`） |
+| `R script/` | R 與 Python 程式：`analysis _v3.0(No need installation).R`（最終版模擬與統計分析）、`analysis _v3.0.R`（需安裝套件的版本）、`v3.0.py`（Python 資料表檢核）、`game_v1.0.R`、`game_v2.0.R`（前兩版 R 遊戲，僅作版本紀錄） |
+| `python/` | 說明檔（Python 檢核程式本體在 `R script/v3.0.py`） |
+| `output/v1.0/`、`output/v2.0/`、`output/v3.0/` | 各版本的分析結果；v3.0 含 R 分析輸出的圖，以及資料表修正前後的 Python 檢核輸出（`python_check_before.txt`、`python_check_after.txt`） |
+| `docs/` | 會議記錄、AI 使用紀錄、分工表、資料字典、版本變更紀錄、重跑紀錄、GitHub 操作手冊 |
+| `report/` | 期末報告（Word 與 PDF） |
+| `slides/` | 期末簡報（PPTX 與 PDF） |
 | `video/` | 影片連結、字幕與文字稿 |
 
-最終採用(v3,0)資料表的欄位說明請看 [`docs/data_dictionary.md`](docs/data_dictionary.md)，版本差異請看 [`docs/changelog.md`](docs/changelog.md)。
+最終採用（v3.0）資料表的欄位說明請看 [`docs/data_dictionary.md`](docs/data_dictionary.md)，版本差異請看 [`docs/changelog.md`](docs/changelog.md)。
 
 # 遊戲網站
 
