@@ -1,0 +1,28 @@
+Python 資料表檢核：修正後（12/09）
+測試者：謝佳渝　環境：Windows、R 4.6.2
+資料版本：重新下載的 ZIP（資料夾 (3)），已清除空白列與空欄
+
+> setwd("C:/Users/s9181/Downloads/115-1_StatSoft_G0-_Final-main (3)/115-1_StatSoft_G0-_Final-main")
+> Sys.setenv(QING_PROJECT_ROOT = getwd())
+> reticulate::source_python("R script/v3.0.py")
+=== v3.0 CSV Quality Check | Dir: C:\Users\s9181\Downloads\115-1_StatSoft_G0-_Final-main (3)\115-1_StatSoft_G0-_Final-main\data\v3.0 ===
+
+[OK] eras_3.0.csv           | rows=   3, cols= 4, empty_or_NA=0
+[OK] roles_3.0.csv          | rows=  16, cols= 7, empty_or_NA=0
+[OK] traits_pool_3.0.csv    | rows=   8, cols= 8, empty_or_NA=0
+[OK] events_3.0.csv         | rows=  24, cols= 5, empty_or_NA=0
+[OK] choices_3.0.csv        | rows=  96, cols= 9, empty_or_NA=0
+[OK] endings_3.0.csv        | rows=   6, cols= 7, empty_or_NA=0
+
+--- Probability & Logic Checks ---
+eras_3.0 prob sum       : 1.0000 (expected ~ 1.0000)
+roles_3.0 gender=F prob : 1.0000 (expected ~ 1.0000)
+roles_3.0 gender=M prob : 1.0000 (expected ~ 1.0000)
+traits_pool_3.0 prob sum: 1.0000 (expected ~ 1.0000)
+choices_3.0 (event, gender) pairs checked: 48, incomplete A/B pairs: 0
+choices_3.0 win_prob range: [0.440, 0.824]
+endings_3.0 ending_ids  : ['END_0', 'END_5', 'END_4', 'END_3', 'END_2', 'END_1']
+
+結果：全部通過
+- endings_3.0.csv：rows 17 → 6，empty_or_NA 77 → 0
+- events_3.0.csv：cols 6 → 5，empty_or_NA 24 → 0
