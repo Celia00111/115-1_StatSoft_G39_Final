@@ -26,3 +26,18 @@
 ## 四、說明
 - 查證人需在 Issue 留言確認後,該項才算完成。
 - 不放組內互評、個人反思與聯絡資料;這些只交給老師。
+
+## 代為上傳紀錄
+
+以下檔案由組員製作，由謝佳渝代為上傳（commit message 未標註製作者）：
+
+| 檔案或資料夾 | 實際製作者 | 對應 Issue |
+|---|---|---|
+| `R script/analysis _v3.0(No need installation).R` | 劉政鑫 |  |
+| `R script/analysis _v3.0.R` | 呂思勤 | ＿＿ |
+| `R script/game_v1.0.R`、`game_v2.0.R` | 呂思勤 | ＿＿ |
+| `R script/v3.0.py` | 呂思勤 | ＿＿ |
+| `data/v1.0/`、`data/v2.0/`（CSV） | 呂思勤 | ＿＿ |
+| `data/v3.0/`（CSV） | 呂思勤；歷史考證與標註：黃俞嘉（進行中） | ＿＿ |
+
+
