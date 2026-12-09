@@ -11,7 +11,7 @@ name: qing-data-validation-and-mobility-pipeline description: Validate v3.0 Qing
 3. 輸入與輸出規範
 輸入目錄與檔案（皆以專案根目錄為基準定位，不寫死本機絕對路徑）：
 R script/v3.0.py：Python 資料品質檢核腳本（使用內建 csv 與 pathlib 模組，不依賴外部套件）。
-R script/v3.0.R：R 管線主程式，定義 resolve_qing_project_dir() 與 run_qing_v3_pipeline()。
+R script/analysis_v3.0.R：R 管線主程式，定義 resolve_qing_project_dir() 與 run_qing_v3_pipeline()。
 data/v3.0/eras_3.0.csv
 data/v3.0/roles_3.0.csv
 data/v3.0/traits_pool_3.0.csv
@@ -26,8 +26,8 @@ tier_strategy_mobility_rate_v3.0.png
 trait_mobility_rate_v3.0.png
 logistic_or_forest_v3.0.png
 4. 執行步驟
-在 RStudio 開啟 R script/v3.0.R（若工作目錄未指向專案，先將工作目錄設為專案根目錄或 R script/）。
-執行整份 R script/v3.0.R，載入所需套件（dplyr、tidyr、ggplot2、reticulate）並定義 resolve_qing_project_dir() 與 run_qing_v3_pipeline()。
+在 RStudio 開啟 R script/analysis_v3.0.R（若工作目錄未指向專案，先將工作目錄設為專案根目錄或 R script/）。
+執行整份 R script/analysis_v3.0.R，載入所需套件（dplyr、tidyr、ggplot2、reticulate）並定義 resolve_qing_project_dir() 與 run_qing_v3_pipeline()。
 在 R Console（確認為 R 提示字元 >，非 Python >>>）執行 res_v3 <- run_qing_v3_pipeline(n_per_strategy = 10000, seed = 3000)。
 管線自動定位專案根目錄並設定環境變數 QING_PROJECT_ROOT，先透過 reticulate::source_python() 執行 R script/v3.0.py 完成前置檢核，再執行 R 模擬、統計分析與圖表匯出。
 5. 限制與禁止事項
@@ -36,7 +36,8 @@ logistic_or_forest_v3.0.png
 禁止事項：
 嚴禁在缺少必要 CSV 檔案或欄位時硬行產出誤導性的統計圖表。
 技能僅負責自動化資料檢核、模擬與統計計算，不可自行宣告統計結論或因果推論正確，所有分析解釋與研究限制仍須由研究者審核。
-6. 驗證方式與失敗處理
+* **版本說明**：本技能依「需安裝套件版」（R script/analysis _v3.0.R）撰寫，執行方式為步驟 3 手動呼叫 run_qing_v3_pipeline()。專案正式採用「不用安裝套件版」（R script/analysis _v3.0(No need installation).R），該版以 Source 執行即自動完成資料檢核與統計分析，不需要步驟 3。
+7. 驗證方式與失敗處理
 通過驗證條件：
 六張 CSV 皆印出 [OK] 且無缺漏必要欄位。
 eras_3.0.csv、各性別 roles_3.0.csv、traits_pool_3.0.csv 之 prob 總和接近 1.0000。
@@ -46,7 +47,7 @@ output/v3.0/ 成功產生三張 PNG 圖檔且無執行階段錯誤。
 若找不到專案根目錄或任一必要 CSV 檔，立即拋出 FileNotFoundError 或 stop() 中止流程，不沿用舊圖表冒充本次結果。
 若 choices_3.0.csv 缺少必要欄位，印出 [WARN] choices_3.0 missing columns 提醒並停止後續配對檢查。
 若遇到 Python 精簡快取環境無 pip 模組，優先使用 Python 內建模組（csv、pathlib）維持檢核不中斷。
-7. 測試案例紀錄（含正常與異常／邊界案例）
+8. 測試案例紀錄（含正常與異常／邊界案例）
 測試案例 1：正常完整資料輸入（基準測試）
 輸入條件：使用專案內完整的 data/v3.0/ 六張 CSV（每策略 10,000 筆，共 30,000 筆，seed = 3000），於 R Console 執行 res_v3 <- run_qing_v3_pipeline()。
 預期結果：六張 CSV 皆顯示 [OK]，機率總和為 1.0000，48 組 (event, gender) 配對皆完整（incomplete A/B pairs: 0），Console 印出雙變量檢定與羅吉斯回歸表，並在 output/v3.0/ 生成三張圖檔。
@@ -55,4 +56,6 @@ output/v3.0/ 成功產生三張 PNG 圖檔且無執行階段錯誤。
 輸入條件：建立獨立測試目錄 test_qing_bad，複製 v3.0.py 與 data/v3.0/ 後移除 roles_3.0.csv，並於 R Console 執行 reticulate::source_python("~/Desktop/test_qing_bad/R script/v3.0.py")。
 預期結果：缺少必要檔案時立即拋出 FileNotFoundError 中止執行，避免在缺漏參數下繼續跑分析。
 實際驗證結果：通過。執行後正確鎖定 test_qing_bad/data/v3.0，在完成 eras_3.0.csv 檢核後偵測缺少 roles_3.0.csv，隨即拋出 FileNotFoundError: Missing required file: .../test_qing_bad/data/v3.0/roles_3.0.csv 並中斷執行。
-
+## 8. 放置位置與啟用方法
+* 放置位置：docs/skills/qing-data-validation-and-mobility-pipeline/SKILL.md，測試截圖放同層的 assets/ 資料夾。
+* 啟用方法：＿＿＿＿（請填你實際怎麼使用，例如「在 Claude Code 把整個資料夾放進 .claude/skills/，對話時說『使用 qing-data-validation-and-mobility-pipeline 檢核 data/v3.0』」，或「在對話開頭貼上本文件，請 AI 依第 4 節步驟協助檢查」）
