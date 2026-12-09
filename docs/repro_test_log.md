@@ -10,7 +10,7 @@
 | 下載的版本(ZIP 檔名或 commit) | 115-1_StatSoft_G0-_Final-main (3).zip（12/09 下載，commit d8acc60） |
 | 執行的指令 | 解壓縮 → RStudio 重新啟動 R → 選專案根資料夾為工作目錄 → `reticulate::source_python("R script/v3.0.py")` |
 | 結果(成功或哪裡失敗) | 成功執行，6 張表都讀到。檢核發現 endings_3.0.csv 有 11 列空白（empty_or_NA = 77）、events_3.0.csv 有 1 個空欄（empty_or_NA = 24）；修正後重跑，6 張表 empty_or_NA 全為 0 |
-| 失敗後的修正 | 資料表修正（不影響 R 模擬結果）：刪除 endings_3.0.csv 多餘的 11 列空白、events_3.0.csv 多餘的空欄（6 欄→5 欄）。第 1 次上傳未成功刪除空白列，第 2 次上傳後重跑通過（Issue #27、#26、#15） |
+| 失敗後的修正 | 資料表修正（不影響 R 模擬結果）：刪除 endings_3.0.csv 多餘的 11 列空白、events_3.0.csv 多餘的空欄（6 欄→5 欄）。第 1 次上傳未成功刪除空白列，第 2 次上傳後重跑通過 |
 
 ## 第 2 次：12/09（R 模擬與分析）
 
