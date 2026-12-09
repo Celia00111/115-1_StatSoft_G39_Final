@@ -55,7 +55,7 @@
 | `R script/` | R 與 Python 程式：`analysis _v3.0(No need installation).R`（最終版模擬與統計分析）、`analysis _v3.0.R`（需安裝套件的版本）、`v3.0.py`（Python 資料表檢核）、`game_v1.0.R`、`game_v2.0.R`（前兩版 R 遊戲，僅作版本紀錄） |
 | `python/` | 說明檔（Python 檢核程式本體在 `R script/v3.0.py`） |
 | `output/v1.0/`、`output/v2.0/`、`output/v3.0/` | 各版本的分析結果；v3.0 含 R 分析輸出的圖，以及資料表修正前後的 Python 檢核輸出（`python_check_before.txt`、`python_check_after.txt`） |
-| `docs/` | 會議記錄、AI 使用紀錄、分工表、資料字典、版本變更紀錄、重跑紀錄、GitHub 操作手冊 |
+| `docs/` | 會議記錄、AI 使用紀錄、分工表、資料字典、版本變更紀錄、重跑紀錄、GitHub 操作手冊，另有 `skills/` 放 AI skill 文件  |
 | `report/` | 期末報告（Word 與 PDF） |
 | `slides/` | 期末簡報（PPTX 與 PDF） |
 | `video/` | 影片連結、字幕與文字稿 |
@@ -115,6 +115,7 @@
 - 歷史考證尚未完成（進行中），機率與分數目前為設計假設。
 - 執行 R 分析時，程式會先清空 `output/v3.0/` 再重新輸出；若有手動放進去的檔案（例如檢核結果），重跑前請先備份。
 - 部分雙變數組合未納入分析, 說明見報告的「限制」
+- 分析程式有兩份：正式版為不用安裝套件版（`R script/analysis _v3.0(No need installation).R`）；另一份為最初版本（需安裝 dplyr、tidyr、ggplot2、reticulate），僅供對照，執行步驟見 [AI skill 文件](docs/skills/qing-data-validation-and-mobility-pipeline/SKILL.md)
 
 ## 如何執行
 
@@ -153,6 +154,8 @@ reticulate::source_python("R script/v3.0.py")
 Console 應看到 `N = 28455`、`Effective mobility = 44.09%`、各因素的翻身率表、勝算比表，最後一行 `All v3.0 charts saved to: ...output\v3.0`。
 
 這個檔案只用 R 內建功能，不需要安裝任何套件。它開頭會順便呼叫電腦裡的 Python 做一次「一、資料表檢核」；電腦沒有 Python 時會顯示 `Skip Python check`，分析照常執行。
+
+> 想使用最初的需安裝套件版，請看 [AI skill 文件](docs/skills/qing-data-validation-and-mobility-pipeline/SKILL.md) 的「執行步驟」。
 
 ### 查看結果（在 `output/v3.0/`）
 
