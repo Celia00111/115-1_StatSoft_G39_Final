@@ -20,7 +20,7 @@
 | 日期 | 12/09 |
 | 作業系統與 R、Python 版本 | Windows；R 4.6.2；Python 3.13.18（由 R 檔直接呼叫 python） |
 | 下載的版本(ZIP 檔名或 commit) | 115-1_StatSoft_G0-_Final-main (3).zip（12/09 下載，commit d8acc60） |
-| 執行的指令 | 解壓縮 → `setwd("<解壓縮後的專案資料夾>")` → `source("R script/analysis _v3.0(No need installation).R")` |
+| 執行的指令 | 解壓縮 → `setwd("<解壓縮後的專案資料夾>")` → `source("R script/analysis_v3.0(No need installation).R")` |
 | 結果(成功或哪裡失敗) | 成功。Step 1 資料表檢核 6 張表 empty_or_NA 全為 0；Step 2 N = 28,455、整體翻身率 44.09%，與資料表修正前一致；圖表輸出到 output/v3.0/ |
 | 失敗後的修正 | 第一次失敗：在 ZIP 預覽視窗直接打開 R 檔，找不到專案根資料夾 → 先完整解壓縮再執行。第二次失敗：舊的 QING_PROJECT_ROOT 還指到舊資料夾 → 重新啟動 R 後再執行 |
 
