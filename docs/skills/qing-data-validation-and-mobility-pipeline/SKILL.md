@@ -74,4 +74,4 @@ description: Validate v3.0 Qing dynasty simulation CSV datasets with Python and 
 
 ## 8. 放置位置與啟用方法
 * 放置位置：`docs/skills/qing-data-validation-and-mobility-pipeline/SKILL.md`，測試截圖放同層的 `assets/` 資料夾。
-* 啟用方法：讓 AI Agent 讀取本 SKILL.md 與 `R script/v3.0.py`、`R script/analysis_v3.0.R`；當遇到第 2 節所述情境（修改參數表、調整翻身率規則、跨環境重現）時，依第 4 至 6 節的步驟與限制執行，並由研究者審核結果。（內容依呂思勤 12/10 提供之版本；使用的 AI 工具與實際操作方式待確認）
+* 啟用方法：讓 AI Agent 讀取本 SKILL.md 與 `R script/v3.0.py`、`R script/analysis_v3.0.R`；當遇到第 2 節所述情境（修改參數表、調整翻身率規則、跨環境重現）時，依第 4 至 6 節的步驟與限制執行。
