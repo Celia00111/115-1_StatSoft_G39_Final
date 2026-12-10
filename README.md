@@ -52,7 +52,7 @@
 | `data/v1.0/` | 第一版遊戲的 6 張資料表（`*.csv`） |
 | `data/v2.0/` | 第二版遊戲的 6 張資料表（`*_2.0.csv`） |
 | `data/v3.0/` | 第三版（最終版）遊戲的 6 張資料表（`*_3.0.csv`） |
-| `R script/` | R 與 Python 程式：`analysis _v3.0(No need installation).R`（最終版模擬與統計分析）、`analysis _v3.0.R`（需安裝套件的版本）、`v3.0.py`（Python 資料表檢核）、`game_v1.0.R`、`game_v2.0.R`（前兩版 R 遊戲，僅作版本紀錄） |
+| `R script/` | R 與 Python 程式：`analysis_v3.0(No need installation).R`（最終版模擬與統計分析）、`analysis_v3.0.R`（需安裝套件的版本）、`v3.0.py`（Python 資料表檢核）、`game_v1.0.R`、`game_v2.0.R`（前兩版 R 遊戲，僅作版本紀錄） |
 | `python/` | 說明檔（Python 檢核程式本體在 `R script/v3.0.py`） |
 | `output/v1.0/`、`output/v2.0/`、`output/v3.0/` | 各版本的分析結果；v3.0 含 R 分析輸出的圖，以及資料表修正前後的 Python 檢核輸出（`python_check_before.txt`、`python_check_after.txt`） |
 | `docs/` | 會議記錄、AI 使用紀錄（含 vibe coding)、分工表、資料字典、版本變更紀錄、重跑紀錄、GitHub 操作手冊，另有 `skills/` 放 AI skill 文件  |
@@ -148,7 +148,7 @@ reticulate::source_python("R script/v3.0.py")
 4. 邏輯式迴歸，計算各因素的勝算比（OR），並輸出 3 張圖
 
 執行方式：
-1. 進入 `R script` 資料夾，用 RStudio 開啟 `analysis _v3.0(No need installation).R`。
+1. 進入 `R script` 資料夾，用 RStudio 開啟 `analysis_v3.0(No need installation).R`。
 2. 按程式視窗右上角的 **Source**。
 3. 等 Console 跑完（約 ＿＿ 秒），結果會印在 Console，圖表存到 `output/v3.0/`。
 
