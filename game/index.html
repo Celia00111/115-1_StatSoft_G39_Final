@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>重生到大清盛世：我命由我不由天</title>
+  <!-- 載入 Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- 載入古風襯線與楷體字型 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <style>
+    /* 古風宮廷自訂樣式與紋理 */
+    body {
+      font-family: 'Noto Serif TC', 'Songti TC', 'PMingLiU', serif;
+      background-color: #1c1311;
+      background-image: 
+        radial-gradient(circle at 50% 0%, rgba(168, 46, 36, 0.25) 0%, transparent 60%),
+        radial-gradient(circle at 15% 85%, rgba(197, 155, 83, 0.12) 0%, transparent 50%),
+        repeating-linear-gradient(45deg, rgba(255, 235, 205, 0.015) 0px, rgba(255, 235, 205, 0.015) 2px, transparent 2px, transparent 8px);
+      color: #2c1e16;
+    }
+
+    /* 宣紙卷軸卡片質感 */
+    .scroll-paper {
+      background-color: #f7f1e3;
+      background-image: 
+        radial-gradient(rgba(184, 152, 98, 0.14) 1px, transparent 0),
+        linear-gradient(to bottom, #fbf7ee 0%, #f4ebd9 100%);
+      background-size: 24px 24px, 100% 100%;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65), inset 0 0 35px rgba(181, 145, 86, 0.22);
+    }
+
+    /* 宮廷雙層金邊框 */
+    .imperial-border {
+      border: 2px solid #b89146;
+      position: relative;
+    }
+    .imperial-border::after {
+      content: "";
+      position: absolute;
+      inset: 4px;
+      border: 1px solid rgba(184, 145, 70, 0.45);
+      pointer-events: none;
+      border-radius: inherit;
+    }
+
+    /* 硃砂印章效果 */
+    .vermilion-seal {
+      background-color: #9e2a22;
+      color: #fdf8ee;
+      border: 2px solid #7a1c16;
+      box-shadow: 0 2px 6px rgba(158, 42, 34, 0.4), inset 0 0 4px rgba(255, 220, 180, 0.3);
+      letter-spacing: 0.15em;
+    }
+
+    /* 選項按鈕古風光澤與按壓回饋 */
+    .choice-btn {
+      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .choice-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px -5px rgba(110, 32, 24, 0.3);
+    }
+    .choice-btn:active:not(:disabled) {
+      transform: translateY(0px);
+    }
+
+    /* 淡入動畫 */
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-fade-up {
+      animation: fadeSlideUp 0.45s ease-out forwards;
+    }
+
+    /* 自訂捲軸 */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #e8dcc5;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #a68246;
+      border-radius: 3px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-between py-4 px-3 sm:py-8 sm:px-6 selection:bg-[#9e2a22] selection:text-[#f7f1e3]">
+
+  <!-- 頂部宮廷標題橫幅 -->
+  <header class="w-full max-w-4xl text-center mb-4 sm:mb-6">
+    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#2d1d18]/90 border border-[#b89146]/60 text-[#e4c686] text-xs sm:text-sm mb-2 shadow-md">
+      <span>❖ 大清康雍乾三朝生存推演 ❖</span>
+    </div>
+    <h1 class="text-2xl sm:text-4xl font-black tracking-widest text-[#f3dfb4] drop-shadow-[0_2px_4px_rgba(0,0,0,0.85)]">
+      重生到大清盛世：我命由我不由天
+    </h1>
+    <p class="text-xs sm:text-sm text-[#cbb488] mt-1 tracking-wider">
+      紫禁城內外，一步生、一步死；順天應命抑或逆勢搏殺，皆在一念之間
+    </p>
+  </header>
+
+  <!-- 主遊戲舞台容器 -->
+  <main class="w-full max-w-4xl scroll-paper imperial-border rounded-2xl p-4 sm:p-8 flex-grow flex flex-col justify-between">
+    
+    <!-- ==================== 畫面 1：開局啟程（選擇性別） ==================== -->
+    <section id="screen-start" class="flex flex-col items-center justify-center my-auto py-4 sm:py-8 text-center animate-fade-up">
+      <div class="vermilion-seal px-4 py-1.5 rounded-md text-sm font-bold mb-5">
+        欽天監・命格推演
+      </div>
+      <h2 class="text-xl sm:text-2xl font-bold text-[#3a2218] mb-3">
+        請擇定此世投胎之性別
+      </h2>
+      <p class="text-sm sm:text-base text-[#664b3a] max-w-xl leading-relaxed mb-7">
+        大清律例與宮闈規矩男女有別。系統將為你隨機抽取<span class="font-bold text-[#8f241e]">「康熙、雍正、乾隆」</span>其一朝代、<span class="font-bold text-[#8f241e]">「出身階層與初始威望」</span>及<span class="font-bold text-[#8f241e]">「處世特質」</span>，歷經八道人生關卡。
+      </p>
+
+      <!-- 性別選擇按鈕區 -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 w-full max-w-2xl mb-4">
+        <button onclick="startNewGame('M')" class="choice-btn group relative overflow-hidden rounded-xl bg-gradient-to-b from-[#23394d] to-[#162533] text-[#f5ebd6] border-2 border-[#b89146] p-5 text-center shadow-lg">
+          <div class="text-2xl mb-1">冠帶・男丁 (M)</div>
+          <div class="text-xs text-[#cbb894]">科舉仕途、商賈營生或宗室爵祿</div>
+        </button>
+
+        <button onclick="startNewGame('F')" class="choice-btn group relative overflow-hidden rounded-xl bg-gradient-to-b from-[#8f241e] to-[#631511] text-[#f5ebd6] border-2 border-[#d4af37] p-5 text-center shadow-lg">
+          <div class="text-2xl mb-1">釵裙・女眷 (F)</div>
+          <div class="text-xs text-[#f0d8a8]">深宮選秀、名門主母或市井持家</div>
+        </button>
+
+        <button onclick="startNewGame('RANDOM')" class="choice-btn group relative overflow-hidden rounded-xl bg-gradient-to-b from-[#5c4328] to-[#3d2b18] text-[#f5ebd6] border-2 border-[#b89146] p-5 text-center shadow-lg">
+          <div class="text-2xl mb-1">天命・隨機</div>
+          <div class="text-xs text-[#d6c29f]">男 51% / 女 49%，全憑造化</div>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== 畫面 2：開局命盤揭曉（含夭折判定） ==================== -->
+    <section id="screen-命盤" class="hidden flex-col items-center justify-center my-auto py-4 animate-fade-up">
+      <div class="w-full max-w-2xl flex items-center justify-between mb-4">
+        <div class="vermilion-seal px-4 py-1 rounded text-xs sm:text-sm font-bold">
+          戶部造冊・生辰八字
+        </div>
+        <button onclick="confirmQuitToHome()" class="px-3.5 py-1.5 rounded-lg bg-[#3d2820] hover:bg-[#57392e] text-[#f3dfb4] text-xs sm:text-sm font-bold border border-[#b89146] shadow transition">
+          ✕ 掛印歸隱・返回首頁
+        </button>
+      </div>
+      <h2 class="text-xl sm:text-2xl font-bold text-[#3a2218] mb-5 text-center">
+        此世降生於 <span id="intro-era" class="text-[#9e2a22] underline decoration-[#b89146] underline-offset-4"></span>
+      </h2>
+
+      <!-- 命盤四格卡片 -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 w-full max-w-2xl mb-6">
+        <div class="bg-[#fbf7ee] border border-[#c7ab73] rounded-xl p-4 shadow-sm">
+          <div class="text-xs text-[#7d6146] mb-1">性別與出身階層</div>
+          <div class="text-base sm:text-lg font-bold text-[#2c1e16]">
+            <span id="intro-gender"></span> ・ <span id="intro-tier" class="text-[#8f241e]"></span>
+          </div>
+          <div class="text-sm text-[#4f3929] mt-1">身份：<span id="intro-role" class="font-semibold"></span></div>
+        </div>
+
+        <div class="bg-[#fbf7ee] border border-[#c7ab73] rounded-xl p-4 shadow-sm">
+          <div class="text-xs text-[#7d6146] mb-1">初始家世威望 / 幼年夭折率</div>
+          <div class="text-base sm:text-lg font-bold text-[#2c1e16]">
+            初始分數：<span id="intro-init-pts" class="text-[#1f5c3d]"></span> 分
+          </div>
+          <div class="text-sm text-[#4f3929] mt-1">幼年夭折風險：<span id="intro-infant-prob" class="font-semibold"></span></div>
+        </div>
+
+        <div class="sm:col-span-2 bg-[#efe4ce] border border-[#b89146] rounded-xl p-4 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+            <span class="text-xs font-bold uppercase tracking-wider text-[#7a542e]">天生處世特質</span>
+            <span id="intro-shield-tag" class="hidden text-xs px-2.5 py-0.5 rounded-full bg-[#9e2a22] text-[#fdf6e7] font-semibold">
+              ★ 附帶保命金盾（首次歸零可保 1 分不死）
+            </span>
+          </div>
+          <div id="intro-trait-name" class="text-lg font-bold text-[#3a2218]"></div>
+          <p id="intro-trait-desc" class="text-xs sm:text-sm text-[#594230] mt-1 leading-relaxed"></p>
+        </div>
+      </div>
+
+      <!-- 幼年存活檢定結果提示 -->
+      <div id="infant-check-box" class="w-full max-w-2xl rounded-xl p-4 mb-6 text-center border"></div>
+
+      <div id="intro-action-area" class="flex gap-4">
+        <button id="btn-enter-stage1" onclick="enterGameplay()" class="choice-btn px-8 py-3.5 rounded-xl bg-gradient-to-r from-[#9e2a22] to-[#781b15] text-[#fbf5e8] font-bold text-base sm:text-lg border-2 border-[#d4af37] shadow-lg">
+          踏入紅塵・開啟第一關 ➔
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== 畫面 3：八關主遊戲互動區 ==================== -->
+    <section id="screen-play" class="hidden flex-col justify-between h-full animate-fade-up">
+      <!-- 頂部狀態儀表板 -->
+      <div class="bg-[#2a1b17] text-[#f5ebd6] rounded-xl p-3.5 sm:p-4 border border-[#b89146] shadow-md mb-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#b89146]/30 pb-2.5 mb-2.5">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="hud-era" class="px-2.5 py-0.5 rounded bg-[#9e2a22] text-xs sm:text-sm font-bold text-white"></span>
+            <span id="hud-role" class="text-sm sm:text-base font-bold text-[#f3dfb4]"></span>
+            <span id="hud-gender" class="text-xs px-2 py-0.5 rounded bg-[#463028] text-[#dfd0b4]"></span>
+            <span id="hud-trait" class="text-xs px-2.5 py-0.5 rounded bg-[#3d2a22] border border-[#b89146]/50 text-[#e8cf96]"></span>
+            <span id="hud-shield" class="hidden text-xs px-2.5 py-0.5 rounded bg-[#9e2a22] text-white font-bold">🛡️ 護盾可用</span>
+          </div>
+          <div class="flex items-center gap-2 ml-auto">
+            <button onclick="confirmQuitToHome()" title="中止本局並回到首頁" class="px-3 py-1 rounded-lg bg-[#4a231d] hover:bg-[#6e2f26] text-[#f5dfb0] text-xs font-bold border border-[#b89146]/80 shadow-sm transition flex items-center gap-1">
+              <span>✕ 掛印歸隱・返回首頁</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 進度條與目前分數 -->
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
+          <div class="sm:col-span-8">
+            <div class="flex justify-between text-xs text-[#cbb894] mb-1">
+              <span>人生歷練進度：<strong id="hud-stage-label" class="text-[#f3dfb4]">第 1 / 8 關</strong></span>
+              <span id="hud-stage-pct">12.5%</span>
+            </div>
+            <div class="w-full h-2.5 bg-[#160e0c] rounded-full overflow-hidden border border-[#6e5332]">
+              <div id="hud-progress-bar" class="h-full bg-gradient-to-r from-[#b89146] to-[#e6c275] transition-all duration-500" style="width: 12.5%"></div>
+            </div>
+          </div>
+
+          <div class="sm:col-span-4 flex items-center justify-between sm:justify-end gap-3 bg-[#1c120f] px-3.5 py-2 rounded-lg border border-[#b89146]/40">
+            <span class="text-xs text-[#cbb894]">當前氣運分數</span>
+            <div class="flex items-baseline gap-1">
+              <span id="hud-score" class="text-2xl font-black text-[#f3dfb4]">10</span>
+              <span class="text-xs text-[#cbb894]">分</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 中央事件卷軸區 -->
+      <div id="event-card" class="bg-[#fbf7ee] border-2 border-[#c7ab73] rounded-xl p-4 sm:p-6 shadow-inner mb-4 flex-grow flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <span id="event-badge" class="vermilion-seal px-3 py-0.5 rounded text-xs font-bold">第 1 關</span>
+            <span id="event-id-tag" class="text-xs text-[#8a6d4b] font-mono"></span>
+          </div>
+          <h3 id="event-title" class="text-lg sm:text-2xl font-black text-[#3a2218] mb-3 leading-snug"></h3>
+          <p id="event-desc" class="text-sm sm:text-base text-[#3b291e] leading-relaxed whitespace-pre-line"></p>
+        </div>
+
+        <!-- 剛做完選擇後的即時結果回饋匣（選擇後顯示） -->
+        <div id="step-result-box" class="hidden mt-5 rounded-xl p-4 border-2 animate-fade-up">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+            <span id="res-outcome-badge" class="px-2.5 py-0.5 rounded text-xs font-bold"></span>
+            <span id="res-delta-text" class="text-base sm:text-lg font-black"></span>
+          </div>
+          <p id="res-narrative" class="text-sm text-[#2c1e16] leading-relaxed"></p>
+          <p id="res-shield-notice" class="hidden mt-2 text-xs font-bold text-[#9e2a22] bg-[#fbe9e7] px-3 py-1.5 rounded border border-[#e5989b]"></p>
+        </div>
+      </div>
+
+      <!-- 底部互動按鈕區：選 A / 選 B 或 下一關 -->
+      <div id="choices-area" class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+        <!-- 按鈕 A -->
+        <button id="btn-choice-a" onclick="makeChoice('A')" class="choice-btn text-left rounded-xl p-4 sm:p-5 bg-gradient-to-br from-[#8f241e] to-[#681611] text-[#fbf5e8] border-2 border-[#d4af37] shadow-md flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <span class="inline-block px-2.5 py-0.5 rounded bg-[#d4af37] text-[#2b1810] text-xs font-black tracking-wider">抉擇 A</span>
+              <span id="choice-a-hint" class="text-xs text-[#f2d694] font-semibold"></span>
+            </div>
+            <div id="choice-a-text" class="text-sm sm:text-base font-bold leading-snug"></div>
+          </div>
+          <div class="mt-3 text-right text-xs text-[#f0d8a8]/90">點擊執行此策 ➔</div>
+        </button>
+
+        <!-- 按鈕 B -->
+        <button id="btn-choice-b" onclick="makeChoice('B')" class="choice-btn text-left rounded-xl p-4 sm:p-5 bg-gradient-to-br from-[#233c4e] to-[#162734] text-[#fbf5e8] border-2 border-[#b89146] shadow-md flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <span class="inline-block px-2.5 py-0.5 rounded bg-[#cbb382] text-[#1c1311] text-xs font-black tracking-wider">抉擇 B</span>
+              <span id="choice-b-hint" class="text-xs text-[#d6c5a3] font-semibold"></span>
+            </div>
+            <div id="choice-b-text" class="text-sm sm:text-base font-bold leading-snug"></div>
+          </div>
+          <div class="mt-3 text-right text-xs text-[#d6c5a3]/90">點擊執行此策 ➔</div>
+        </button>
+      </div>
+
+      <!-- 選擇後的繼續按鈕區 -->
+      <div id="next-stage-area" class="hidden flex justify-center mt-2">
+        <button id="btn-next-stage" onclick="proceedNextStage()" class="choice-btn w-full sm:w-auto px-10 py-3.5 rounded-xl bg-gradient-to-r from-[#7a542e] to-[#54371b] text-[#fbf5e8] font-bold text-base sm:text-lg border-2 border-[#d4af37] shadow-lg">
+          繼續下一關 ➔
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== 畫面 4：最終結局判詞與生平回顧 ==================== -->
+    <section id="screen-ending" class="hidden flex-col items-center justify-center my-auto py-4 animate-fade-up">
+      <div id="ending-seal" class="vermilion-seal px-5 py-1.5 rounded text-sm font-bold mb-3">
+        蓋棺論定
+      </div>
+      <h2 id="ending-title" class="text-2xl sm:text-3xl font-black text-[#8f241e] text-center mb-2"></h2>
+      <p id="ending-subtitle" class="text-xs sm:text-sm text-[#6e5338] mb-5 text-center"></p>
+
+      <!-- 最終成績總結卡 -->
+      <div class="grid grid-cols-3 gap-2.5 sm:gap-4 w-full max-w-2xl mb-5 text-center">
+        <div class="bg-[#fbf7ee] border border-[#c7ab73] rounded-xl p-3">
+          <div class="text-xs text-[#7d6146]">開局初始</div>
+          <div id="end-init-score" class="text-lg sm:text-2xl font-bold text-[#3a2218]"></div>
+        </div>
+        <div class="bg-[#fbf7ee] border border-[#c7ab73] rounded-xl p-3">
+          <div class="text-xs text-[#7d6146]">最終氣運</div>
+          <div id="end-final-score" class="text-lg sm:text-2xl font-black text-[#9e2a22]"></div>
+        </div>
+        <div class="bg-[#fbf7ee] border border-[#c7ab73] rounded-xl p-3">
+          <div class="text-xs text-[#7d6146]">一生淨變化</div>
+          <div id="end-net-change" class="text-lg sm:text-2xl font-bold"></div>
+        </div>
+      </div>
+
+      <!-- 結局判詞卷軸 -->
+      <div class="w-full max-w-2xl bg-[#fbf7ee] border-2 border-[#b89146] rounded-xl p-5 mb-5 shadow-inner">
+        <div class="text-xs font-bold text-[#8a6d4b] mb-1.5">【太史公・生平判詞】</div>
+        <p id="ending-desc" class="text-sm sm:text-base text-[#2c1e16] leading-relaxed"></p>
+      </div>
+
+      <!-- 歷程大事記折疊區 -->
+      <div class="w-full max-w-2xl mb-6">
+        <details open class="bg-[#efe5d1] border border-[#c7ab73] rounded-xl p-4">
+          <summary class="cursor-pointer text-sm font-bold text-[#4a321f]">
+            📖 檢視此生八關抉擇大事記（共 <span id="history-count">0</span> 筆）
+          </summary>
+          <div id="history-list" class="mt-3 space-y-2 max-h-56 overflow-y-auto pr-1 text-xs sm:text-sm"></div>
+        </details>
+      </div>
+
+      <div class="flex flex-wrap justify-center gap-3">
+        <button onclick="resetToStart()" class="choice-btn px-8 py-3.5 rounded-xl bg-gradient-to-r from-[#9e2a22] to-[#731913] text-[#fbf5e8] font-bold text-base border-2 border-[#d4af37] shadow-lg">
+          ↻ 再入輪迴・重開一局
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 古風確認退出彈窗（避免誤觸，取代瀏覽器原生 confirm） -->
+  <div id="quit-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="scroll-paper imperial-border rounded-2xl max-w-md w-full p-6 text-center shadow-2xl animate-fade-up">
+      <div class="vermilion-seal inline-block px-4 py-1 rounded text-xs font-bold mb-3">
+        離席請辭・確認
+      </div>
+      <h3 class="text-xl font-black text-[#3a2218] mb-2">
+        確定要掛印歸隱、放棄此局嗎？
+      </h3>
+      <p class="text-sm text-[#594230] leading-relaxed mb-6">
+        當前朝代身分與已歷經的關卡進度將會清空，並直接返回最初的「欽天監・命格推演」主畫面。
+      </p>
+      <div class="grid grid-cols-2 gap-3">
+        <button onclick="closeQuitModal()" class="choice-btn py-2.5 px-4 rounded-xl bg-[#e6d7ba] hover:bg-[#dac6a1] text-[#3a2218] font-bold text-sm border border-[#9e7c44]">
+          繼續紅塵歷練
+        </button>
+        <button onclick="executeQuitToHome()" class="choice-btn py-2.5 px-4 rounded-xl bg-gradient-to-r from-[#9e2a22] to-[#731913] text-[#fbf5e8] font-bold text-sm border border-[#d4af37] shadow">
+          確認返回首頁
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 頁尾註記 -->
+  <footer class="w-full max-w-4xl text-center mt-4 text-xs text-[#a8926a]">
+    大清盛世生存模擬遊戲 v3.0 互動版
+  </footer>
+
+  <!-- ==================== 遊戲核心邏輯與內建完整題庫 ==================== -->
+  <script>
+    // 0. 後台 Google Apps Script 樣本收集設定
+    const TELEMETRY_URL = "https://script.google.com/macros/s/AKfycbwE9T6lgE-peXKJ8R1lIBY4xAEXEo0lWMHizFJT-PXdt92U2BN03eMGqi2Ai1lL9Cg1OA/exec";
+    let hasLoggedResult = false;
+
+    // 階級等級對照（用於分析是否跨階翻身）
+    const TIER_RANK_MAP = {
+      G_COMMON: 1,
+      G_URBAN: 2,
+      G_ELITE: 3,
+      G_PALACE: 4
+    };
+
+    const ENDING_RANK_MAP = {
+      END_4: 1,
+      END_3: 2,
+      END_2: 3,
+      END_1: 4,
+      END_5: 0,
+      END_0: 0
+    };
+
+    // 1. 內建完整 v2.0 資料庫（依角色表與關卡勝率/加減分設定）
+    const BUILTIN_DATA = {
+      eras: [
+        { era_id: "KX", era_name: "康熙朝", prob: 0.34, desc: "平三藩、收台灣、開博學鴻詞科，盛世初啟而暗流湧動。" },
+        { era_id: "YZ", era_name: "雍正朝", prob: 0.33, desc: "整頓吏治、推行攤丁入畝與火耗歸公，雷厲風行、賞罰極嚴。" },
+        { era_id: "QL", era_name: "乾隆朝", prob: 0.33, desc: "十全武功、盛世繁華之極，然文字獄興且官場奢靡漸起。" }
+      ],
+      roles: [
+        // 男性角色池
+        { role_id: "R_M1", gender: "M", tier_group: "G_COMMON", role_name: "江南佃農子弟",     init_status: 6,  infant_death_prob: 0.24, prob: 0.30 },
+        { role_id: "R_M2", gender: "M", tier_group: "G_COMMON", role_name: "直隸寒門童生",     init_status: 7,  infant_death_prob: 0.20, prob: 0.23 },
+        { role_id: "R_M3", gender: "M", tier_group: "G_URBAN",  role_name: "京師布莊學徒",     init_status: 9,  infant_death_prob: 0.15, prob: 0.16 },
+        { role_id: "R_M4", gender: "M", tier_group: "G_URBAN",  role_name: "徽州鹽商少東",     init_status: 11, infant_death_prob: 0.12, prob: 0.12 },
+        { role_id: "R_M5", gender: "M", tier_group: "G_ELITE",  role_name: "翰林院清流庶吉士", init_status: 13, infant_death_prob: 0.10, prob: 0.08 },
+        { role_id: "R_M6", gender: "M", tier_group: "G_ELITE",  role_name: "八旗佐領世家子",   init_status: 14, infant_death_prob: 0.10, prob: 0.06 },
+        { role_id: "R_M7", gender: "M", tier_group: "G_PALACE", role_name: "內務府包衣管領",   init_status: 14, infant_death_prob: 0.09, prob: 0.03 },
+        { role_id: "R_M8", gender: "M", tier_group: "G_PALACE", role_name: "近支宗室貝勒府公子", init_status: 16, infant_death_prob: 0.09, prob: 0.02 },
+        // 女性角色池
+        { role_id: "R_F1", gender: "F", tier_group: "G_COMMON", role_name: "華北織布農家女",   init_status: 6,  infant_death_prob: 0.24, prob: 0.30 },
+        { role_id: "R_F2", gender: "F", tier_group: "G_COMMON", role_name: "湖廣采茶民女",     init_status: 7,  infant_death_prob: 0.21, prob: 0.23 },
+        { role_id: "R_F3", gender: "F", tier_group: "G_URBAN",  role_name: "蘇州繡坊女紅",     init_status: 9,  infant_death_prob: 0.15, prob: 0.16 },
+        { role_id: "R_F4", gender: "F", tier_group: "G_URBAN",  role_name: "揚州書香門第千金", init_status: 11, infant_death_prob: 0.13, prob: 0.12 },
+        { role_id: "R_F5", gender: "F", tier_group: "G_ELITE",  role_name: "督撫衙門嫡出小姐", init_status: 13, infant_death_prob: 0.11, prob: 0.08 },
+        { role_id: "R_F6", gender: "F", tier_group: "G_ELITE",  role_name: "滿洲鑲黃旗秀女",   init_status: 14, infant_death_prob: 0.10, prob: 0.06 },
+        { role_id: "R_F7", gender: "F", tier_group: "G_PALACE", role_name: "儲秀宮掌事女官",   init_status: 14, infant_death_prob: 0.09, prob: 0.03 },
+        { role_id: "R_F8", gender: "F", tier_group: "G_PALACE", role_name: "親王府和碩格格",   init_status: 16, infant_death_prob: 0.09, prob: 0.02 }
+      ],
+      traits: [
+        { trait_id: "T1", trait_name: "人情練達", prob: 0.13, win_prob_mod: 0.08, gain_mod: 1, loss_mod: 0, early_out_shield: false, desc: "深諳世故與進退分寸，行事勝率提升 +8%，成功時額外多得 1 分。" },
+        { trait_id: "T2", trait_name: "逢凶化吉", prob: 0.12, win_prob_mod: 0.05, gain_mod: 0, loss_mod: -1, early_out_shield: true,  desc: "吉星高照，失利時少扣 1 分，且附帶一次【保命金盾】（分數首次歸零時自動保住 1 分）。" },
+        { trait_id: "T3", trait_name: "逆水行舟", prob: 0.13, win_prob_mod: 0.04, gain_mod: 1, loss_mod: 0, early_out_shield: false, desc: "愈挫愈勇，勝率 +4% 且成功時額外 +1 分。" },
+        { trait_id: "T4", trait_name: "敏銳果決", prob: 0.13, win_prob_mod: 0.03, gain_mod: 1, loss_mod: 1, early_out_shield: false, desc: "出手狠準，成功多得 1 分，但若失手亦會多損 1 分。" },
+        { trait_id: "T5", trait_name: "銅牆鐵壁", prob: 0.12, win_prob_mod: 0.00, gain_mod: -1, loss_mod: -1, early_out_shield: true, desc: "防守極穩，失利少扣 1 分並附帶【保命金盾】，但進取收益略減 1 分。" },
+        { trait_id: "T6", trait_name: "天命無常", prob: 0.13, win_prob_mod: -0.04, gain_mod: 1, loss_mod: 1, early_out_shield: false, desc: "命途起伏劇烈，勝率略降 4%，得失皆放大 1 分。" },
+        { trait_id: "T7", trait_name: "孤注一擲", prob: 0.12, win_prob_mod: -0.06, gain_mod: 1, loss_mod: 1, early_out_shield: false, desc: "險中求富貴，勝率 -6%，成功多得 1 分、失敗多損 1 分。" },
+        { trait_id: "T8", trait_name: "多災多難", prob: 0.12, win_prob_mod: -0.10, gain_mod: 0, loss_mod: 1, early_out_shield: false, desc: "流年不利，勝率 -10% 且失利時多損 1 分，最考驗保守求生策略。" }
+      ],
+      // 每 10 分一級：1~10, 11~20, 21~30, 31+
+      endings: [
+        { ending_id: "END_0", min_score: -999, max_score: 0, early_out: false, infant_death: true,  title: "【END_0】襁褓折翼・未入紅塵", desc: "清代醫療艱困、痘疹橫行，你尚未及長成便已早夭，未能親眼見證這座盛世的風雲變幻。" },
+        { ending_id: "END_5", min_score: -999, max_score: 0, early_out: true,  infant_death: false, title: "【END_5】中途傾覆・折戟沉沙", desc: "宦海與市井風波無情，你的家業與聲望在半途消耗殆盡，終究未能走完這八道人生關卡。" },
+        { ending_id: "END_4", min_score: 1,    max_score: 10, early_out: false, infant_death: false, title: "【END_4】四等之局（1~10分）", desc: "最終氣運落在 1～10 分區間。歷經八關風雨，守住基本立足之地，但要向上躍升仍需更多機緣與魄力。" },
+        { ending_id: "END_3", min_score: 11,   max_score: 20, early_out: false, infant_death: false, title: "【END_3】三等之局（11~20分）", desc: "最終氣運落在 11～20 分區間。進退有度、家底穩健，在時代起伏中累積出實實在在的成果。" },
+        { ending_id: "END_2", min_score: 21,   max_score: 30, early_out: false, infant_death: false, title: "【END_2】二等之局（21~30分）", desc: "最終氣運落在 21～30 分區間。無論出身何處，能走到此區間皆已見識過權勢與名望的高峰。" },
+        { ending_id: "END_1", min_score: 31,   max_score: 999, early_out: false, infant_death: false, title: "【END_1】一等之局（31分以上）", desc: "最終氣運達 31 分以上！在康雍乾三朝的驚濤駭浪中脫穎而出，攀上這局推演的最高峰。" }
+      ],
+      events: [],
+      choices: []
+    };
+
+    // 動態生成 3 朝代 × 8 關卡：勝率依各關設定，A 加減分 +4~7 / -4~7，B 加減分 +1~3 / -1~3
+    (function seedBuiltinEventsAndChoices() {
+      const stageMatrix = {
+        1: { mA: 0.545, fA: 0.588, aWin: 4, aLose: -4, mB: 0.748, fB: 0.768, bWin: 1, bLose: -1 },
+        2: { mA: 0.530, fA: 0.576, aWin: 5, aLose: -4, mB: 0.756, fB: 0.776, bWin: 1, bLose: -1 },
+        3: { mA: 0.515, fA: 0.564, aWin: 5, aLose: -5, mB: 0.764, fB: 0.784, bWin: 2, bLose: -1 },
+        4: { mA: 0.500, fA: 0.552, aWin: 6, aLose: -5, mB: 0.772, fB: 0.792, bWin: 2, bLose: -2 },
+        5: { mA: 0.485, fA: 0.540, aWin: 6, aLose: -6, mB: 0.780, fB: 0.800, bWin: 2, bLose: -2 },
+        6: { mA: 0.470, fA: 0.528, aWin: 7, aLose: -6, mB: 0.788, fB: 0.808, bWin: 3, bLose: -2 },
+        7: { mA: 0.455, fA: 0.516, aWin: 7, aLose: -7, mB: 0.796, fB: 0.816, bWin: 3, bLose: -2 },
+        8: { mA: 0.440, fA: 0.504, aWin: 7, aLose: -7, mB: 0.804, fB: 0.824, bWin: 3, bLose: -3 }
+      };
+
+      const stageTemplates = {
+        KX: [
+          { no: 1, title: "平定三藩・地方徵餉", desc: "朝廷用兵西南，地方衙門緊急派發軍需與徭役，鄉里與各府人心浮動，你當如何應對？",
+            mA: "主動捐輸協辦轉運，趁勢結交軍前幕僚", mB: "依律按戶繳納本分賦稅，閉門謹守家業",
+            fA: "變賣部分妝奩支援宗族籌餉，博取賢名", fB: "緊縮內宅開支、囤積糧布以防物價飛漲" },
+          { no: 2, title: "博學鴻詞・文風初盛", desc: "聖祖開科延攬海內名士，士林與名門皆欲藉文名攀附清流，府中亦受請託。",
+            mA: "赴京師詩會廣交名士，高談經世致用", mB: "潛心研讀程朱理學，不涉黨爭清議",
+            fA: "設閨閣詩社雅集，為父兄夫婿打通內眷人脈", fB: "恪守內則勤理中饋，謝絕外客往來" },
+          { no: 3, title: "河工漕運・黃淮水患", desc: "黃河決口阻斷漕運，朝廷命河道總督大興修築，沿途商路與田產皆受波及。",
+            mA: "承攬河工料物採辦，冒險博取厚利", mB: "暫停北上商旅，轉守南岸高地田產",
+            fA: "出面協調姻親官眷，為家族爭取免役牌照", fB: "安撫莊戶佃農、施粥賑災以保鄉里安寧" },
+          { no: 4, title: "開海展界・洋貨入港", desc: "台灣既定、海禁初開，廣州與江浙口岸洋船雲集，舶來奇珍引發搶購風潮。",
+            mA: "合股出海購置生絲瓷器，搶占外貿先機", mB: "專營內地日用鹽茶，不涉海上風波",
+            fA: "采買西洋鐘錶呢絨經營高端繡品生意", fB: "守住傳統蘇繡老字號，穩賺熟客銀兩" },
+          { no: 5, title: "九子奪嫡・暗潮洶湧", desc: "儲位未定，各阿哥府邸暗中招攬門人、探聽宮禁消息，京城與地方大員紛紛站隊。",
+            mA: "暗中投效熱門皇子門下，遞上密摺表忠", mB: "稱病告假遠離京畿是非，絕口不談儲位",
+            fA: "藉宮中舊識遞話，為母家打探諸王動向", fB: "嚴飭府中上下閉門謝客，焚毀往來私信" },
+          { no: 6, title: "南巡接駕・盛典籌備", desc: "聖駕南巡駐蹕江南，地方官紳爭相修葺行宮、進獻珍玩以求聖眷。",
+            mA: "傾力籌辦接駕儀仗，力求在御前露臉", mB: "僅隨眾紳士道旁迎駕，不刻意爭功",
+            fA: "獻上親手繡製的萬壽屏風，盼得太后賞識", fB: "端莊隨班行禮，退居眾命婦之後" },
+          { no: 7, title: "清查虧空・戶部核帳", desc: "康熙晚年寬仁，部分州縣庫銀虧空嚴重，欽差大臣突至地方核對歷年帳冊。",
+            mA: "出面代為周旋填補帳目，換取地方官人情", mB: "提前備齊自家完稅憑證，與虧空劃清界線",
+            fA: "動用私房銀兩替夫家疏通關節、平息風波", fB: "封存內庫帳本親自核對，不留半點把柄" },
+          { no: 8, title: "千叟宴開・盛世晚晴", desc: "聖祖六十載大慶，詔舉千叟宴以示恩澤，朝野上下皆盼在盛世終章更進一步。",
+            mA: "上表陳情建言新政，力爭晚年加恩晉爵", mB: "領受恩賞榮歸故里，安享盛世太平",
+            fA: "隨一品誥命入宮赴宴，為子孫求取恩蔭", fB: "恭領御賜如意緞匹，歸家含飴弄孫" }
+        ],
+        YZ: [
+          { no: 1, title: "登基整頓・徹查舊帳", desc: "世宗新政伊始，嚴查康熙朝遺留的錢糧虧空，稍有不慎便遭抄家革職。",
+            mA: "主動檢舉地方積弊，向新朝展現忠誠", mB: "連夜清點自家帳冊，補齊一應正項錢糧",
+            fA: "勸諫家族速將浮財充公，以求寬大處置", fB: "變賣奢華首飾換成現銀，備足應急之需" },
+          { no: 2, title: "火耗歸公・養廉新制", desc: "朝廷推行火耗歸公與官員養廉銀，打破百年陋規，地方豪強與胥吏暗中抵制。",
+            mA: "積極協助衙門造冊清丈，力挺新政推行", mB: "觀望風向、按新章完納，不強出頭",
+            fA: "在宗族女眷間宣講新例，化解家族阻力", fB: "約束莊頭與管事不得私加租息" },
+          { no: 3, title: "攤丁入畝・清丈田產", desc: "廢除人頭稅併入田賦，有田大戶稅負大增，紛紛隱匿田畝或轉嫁佃農。",
+            mA: "趁大戶拋售田產之際低價併購良田", mB: "如實申報自家田畝數額，寧可多繳稅銀",
+            fA: "親自清查陪嫁田莊契據，重訂合理租約", fB: "安分守成，將多餘田產折銀存入典當行" },
+          { no: 4, title: "密摺奏事・耳目遍布", desc: "雍正帝廣設密摺制度，風聞言事者眾，同僚與鄰里之間人人自危。",
+            mA: "具摺密奏地方官場隱情，博取帝王信任", mB: "謹言慎行、絕不私議朝政，只報晴雨收成",
+            fA: "細察府內外賓客言行，防範奸細滲透", fB: "深居簡出，不參與任何官眷茶會" },
+          { no: 5, title: "西北軍興・籌運糧草", desc: "準噶爾戰事再起，軍機處急調天下財賦與車馬支援西北大營。",
+            mA: "領銜承辦軍糧押運，立下軍前奇功", mB: "按派額繳納軍餉銀兩，不涉前線險途",
+            fA: "組織女紅趕製寒衣靴襪，獲地方督撫嘉獎", fB: "捐出部分家資交由善堂統籌，低調行善" },
+          { no: 6, title: "改土歸流・西南開疆", desc: "朝廷在雲貴推行改土歸流，新設府縣亟需幹員與商路開發。",
+            mA: "自請赴新設州縣任職經商，開拓新局", mB: "留守內地熟稔之地，穩固既有根基",
+            fA: "隨夫赴任蠻荒之地，協助教化與醫藥推廣", fB: "留守祖宅照料老幼，維繫家族後方" },
+          { no: 7, title: "整肅旗務・嚴懲朋黨", desc: "帝王痛恨門戶朋黨，連番興起大獄整肅宗室與重臣，昔日靠山恐成禍源。",
+            mA: "當機立斷切割舊黨，上疏痛陳利害", mB: "低調蟄伏、閉門讀書，靜待風波平息",
+            fA: "果斷退還權貴府邸所贈禮單，保全全家", fB: "吃齋禮佛祈福，不問外界政局風雨" },
+          { no: 8, title: "勤政終章・功過蓋棺", desc: "雍正十三年勵精圖治已至極限，朝廷論功行賞、甄別天下官紳良莠。",
+            mA: "呈報多年政績與實業成果，爭取破格拔擢", mB: "功成身退、乞請歸田，保全晚節",
+            fA: "為家族子弟請封誥命，鞏固門第榮光", fB: "安頓家業交棒後輩，從容退居幕後" }
+        ],
+        QL: [
+          { no: 1, title: "寬嚴相濟・新政初啟", desc: "高宗即位一改先朝嚴苛，大赦天下並減免錢糧，朝野氣氛頓時寬鬆。",
+            mA: "趁政令寬舒之機擴張商號與仕途人脈", mB: "仍依先朝嚴謹家法行事，不敢有絲毫懈怠",
+            fA: "重整家族社交往來，廣結京省名門", fB: "保持節儉家風，不隨風氣鋪張浪費" },
+          { no: 2, title: "十全武功・徵調頻繁", desc: "大小金川與邊疆戰事接連不斷，國庫雖豐卻徵調頻仍，軍功成為晉身捷徑。",
+            mA: "投筆從戎或資助軍需，博取軍功議敘", mB: "專注本業農商與科舉，不涉邊塞兵凶",
+            fA: "變賣莊園換取軍功捐納名額，為子侄鋪路", fB: "守護祖傳田產與商鋪，靜待戰事平息" },
+          { no: 3, title: "四庫修書・文網嚴密", desc: "朝廷徵集天下遺書編纂《四庫全書》，同時嚴查違礙字句，文字獄屢興。",
+            mA: "主動獻出家藏善本古籍，博取博學美名", mB: "連夜清查書齋藏書，凡涉敏感字眼盡數焚毀",
+            fA: "資助書院刻書並嚴格審校，避免文禍牽連", fB: "禁絕府中子弟舞文弄墨、私撰詩集" },
+          { no: 4, title: "盛世繁華・鹽商豪奢", desc: "揚州與京師商業繁榮至極，鬥富奢靡成風，人人競逐聲色犬馬。",
+            mA: "順應風氣豪擲千金結交權貴，擴大生意版圖", mB: "堅持薄利多銷與誠信經營，拒絕奢靡借貸",
+            fA: "精研珠寶古玩鑒賞，打入京城頂級貴婦圈", fB: "量入為出、積穀防饑，暗中購置實業" },
+          { no: 5, title: "和珅當權・官場潛規", desc: "權臣當道，朝野上下流行進獻「議罪銀」與孝敬，清廉者反而舉步維艱。",
+            mA: "備厚禮打點關節，借勢謀取肥缺與專利", mB: "潔身自好、寧可屈居冷曹小鋪也不同流合汙",
+            fA: "巧送雅玩討好權貴女眷，為家族化解危機", fB: "勸誡家人遠離權臣門庭，寧清貧而求安穩" },
+          { no: 6, title: "英使來朝・中西碰撞", desc: "西洋使團攜奇器來華求通商，朝廷傲然視之，唯有少數有識之士察覺變局。",
+            mA: "暗中接觸洋商購置新式儀器與鐘錶奇貨", mB: "遵循天朝體制，專心經營傳統土產行當",
+            fA: "學製西洋點心與新式衣料，引領京城風尚", fB: "恪守傳統禮教女紅，不沾洋貨是非" },
+          { no: 7, title: "白蓮教起・地方動盪", desc: "乾隆末年吏治漸壞，川楚陝一帶教亂四起，地方團練與商路皆受衝擊。",
+            mA: "出資招募鄉勇團練保境，趁勢掌握地方實權", mB: "舉家遷往府城高牆之內避禍，保全性命要緊",
+            fA: "變賣珠寶籌措城防糧藥，獲全城百姓敬重", fB: "攜帶細軟隨宗族低調避居江南水鄉" },
+          { no: 8, title: "太上皇朝・盛極將衰", desc: "六十年盛世落幕、禪位大典舉行，新舊交替之際暗藏清算前朝積弊的風聲。",
+            mA: "搶先上書建言整頓吏治，押注新君親政", mB: "急流勇退、散財保身，徹底退出名利場",
+            fA: "重新分配家產與嫁妝，為後代鋪好退路", fB: "闔府閉門謝客，平淡安穩迎向新朝" }
+        ]
+      };
+
+      const eraIds = ["KX", "YZ", "QL"];
+      eraIds.forEach(eraId => {
+        stageTemplates[eraId].forEach(tpl => {
+          const evId = `${eraId}_0${tpl.no}`;
+          const st = stageMatrix[tpl.no];
+
+          BUILTIN_DATA.events.push({
+            event_id: evId,
+            era_id: eraId,
+            stage_no: tpl.no,
+            event_title: tpl.title,
+            event_desc: tpl.desc
+          });
+
+          // M - A
+          BUILTIN_DATA.choices.push({
+            event_id: evId, gender: "M", choice_id: "A", choice_text: tpl.mA,
+            win_prob: st.mA, win_delta: st.aWin, lose_delta: st.aLose,
+            win_narrative: "你果斷出手、正中要害！眾人刮目相看，聲望與家業隨之大漲。",
+            lose_narrative: "時局比預料更為險惡，此番冒進受挫，折損了不少元氣與銀兩。"
+          });
+          // M - B
+          BUILTIN_DATA.choices.push({
+            event_id: evId, gender: "M", choice_id: "B", choice_text: tpl.mB,
+            win_prob: st.mB, win_delta: st.bWin, lose_delta: st.bLose,
+            win_narrative: "穩紮穩打、步步為營，你成功避開暗礁並有所收穫。",
+            lose_narrative: "雖已極力謹慎，仍被大勢波及，所幸根基未傷，僅略受小損。"
+          });
+          // F - A
+          BUILTIN_DATA.choices.push({
+            event_id: evId, gender: "F", choice_id: "A", choice_text: tpl.fA,
+            win_prob: st.fA, win_delta: st.aWin, lose_delta: st.aLose,
+            win_narrative: "你蕙質蘭心、運籌帷幄，在內宅與人情往來間贏得滿堂彩！",
+            lose_narrative: "人心難測、風波突生，此番籌謀未能如願，反惹來一場煩憂與損耗。"
+          });
+          // F - B
+          BUILTIN_DATA.choices.push({
+            event_id: evId, gender: "F", choice_id: "B", choice_text: tpl.fB,
+            win_prob: st.fB, win_delta: st.bWin, lose_delta: st.bLose,
+            win_narrative: "進退有度、持家有方，風浪過後家族愈發安穩體面。",
+            lose_narrative: "世事難料，雖已退讓自保仍受些許牽連，好在有驚無險。"
+          });
+        });
+      });
+    })();
+
+    // 目前使用中的資料集（固定使用內建資料）
+    let activeData = JSON.parse(JSON.stringify(BUILTIN_DATA));
+
+    // 2. 遊戲狀態物件
+    let gameState = {
+      gender: "M",
+      era: null,
+      role: null,
+      trait: null,
+      initPts: 10,
+      score: 10,
+      shieldUsed: false,
+      infantDeath: false,
+      earlyOut: false,
+      eraEvents: [],
+      currentStageIdx: 0,
+      awaitingNext: false,
+      history: []
+    };
+
+    // 加權隨機抽樣工具
+    function weightedSample(items, probKey = "prob") {
+      const weights = items.map(it => Math.max(0, Number(it[probKey]) || 0));
+      const total = weights.reduce((a, b) => a + b, 0);
+      if (total <= 0) return items[Math.floor(Math.random() * items.length)];
+      let r = Math.random() * total;
+      for (let i = 0; i < items.length; i++) {
+        r -= weights[i];
+        if (r <= 0) return items[i];
+      }
+      return items[items.length - 1];
+    }
+
+    // 階層代碼中文對照
+    function formatTierName(tierCode) {
+      const map = {
+        G_COMMON: "平民百姓 (G_COMMON)",
+        G_URBAN: "市井商賈 (G_URBAN)",
+        G_ELITE: "官宦世家 (G_ELITE)",
+        G_PALACE: "皇親宮廷 (G_PALACE)"
+      };
+      return map[tierCode] || tierCode;
+    }
+
+    // 切換畫面輔助
+    function showScreen(screenId) {
+      ["screen-start", "screen-命盤", "screen-play", "screen-ending"].forEach(id => {
+        const el = document.getElementById(id);
+        if (id === screenId) {
+          el.classList.remove("hidden");
+          el.classList.add("flex");
+        } else {
+          el.classList.add("hidden");
+          el.classList.remove("flex");
+        }
+      });
+    }
+
+    // 3. 開始新局（抽取朝代、角色、特質與幼年夭折判定）
+    function startNewGame(selectedGender) {
+      hasLoggedResult = false;
+
+      const gender = selectedGender === "RANDOM"
+        ? (Math.random() < 0.51 ? "M" : "F")
+        : selectedGender;
+
+      const era = weightedSample(activeData.eras, "prob");
+      let rolePool = activeData.roles.filter(r => r.gender === gender);
+      if (rolePool.length === 0) rolePool = activeData.roles;
+      const role = weightedSample(rolePool, "prob");
+      const trait = weightedSample(activeData.traits, "prob");
+
+      const initPts = Number(role.init_status) || 10;
+      const infantProb = Number(role.infant_death_prob) || 0;
+      const infantDeath = Math.random() <= infantProb;
+
+      // 篩選該朝代 1~8 關事件
+      let eraEvents = activeData.events
+        .filter(e => e.era_id === era.era_id)
+        .sort((a, b) => Number(a.stage_no) - Number(b.stage_no));
+      if (eraEvents.length > 8) eraEvents = eraEvents.slice(0, 8);
+
+      gameState = {
+        gender,
+        era,
+        role,
+        trait,
+        initPts,
+        score: infantDeath ? 0 : initPts,
+        shieldUsed: false,
+        infantDeath,
+        earlyOut: false,
+        eraEvents,
+        currentStageIdx: 0,
+        awaitingNext: false,
+        history: []
+      };
+
+      // 填入命盤畫面資訊
+      document.getElementById("intro-era").textContent = `${era.era_name}（${era.era_id}）`;
+      document.getElementById("intro-gender").textContent = gender === "M" ? "男性 (M)" : "女性 (F)";
+      document.getElementById("intro-tier").textContent = formatTierName(role.tier_group);
+      document.getElementById("intro-role").textContent = role.role_name;
+      document.getElementById("intro-init-pts").textContent = initPts;
+      document.getElementById("intro-infant-prob").textContent = `${(infantProb * 100).toFixed(1)}%`;
+
+      document.getElementById("intro-trait-name").textContent = `【${trait.trait_name}】`;
+      document.getElementById("intro-trait-desc").textContent = trait.desc ||
+        `勝率修正 ${(Number(trait.win_prob_mod) * 100 >= 0 ? "+" : "")}${(Number(trait.win_prob_mod) * 100).toFixed(0)}%，成功加分修正 ${Number(trait.gain_mod) >= 0 ? "+" : ""}${trait.gain_mod}，失敗扣分修正 ${Number(trait.loss_mod) >= 0 ? "+" : ""}${trait.loss_mod}。`;
+
+      const shieldTag = document.getElementById("intro-shield-tag");
+      if (trait.early_out_shield === true || String(trait.early_out_shield).toUpperCase() === "TRUE") {
+        shieldTag.classList.remove("hidden");
+      } else {
+        shieldTag.classList.add("hidden");
+      }
+
+      const checkBox = document.getElementById("infant-check-box");
+      const actionArea = document.getElementById("intro-action-area");
+
+      if (infantDeath) {
+        checkBox.className = "w-full max-w-2xl rounded-xl p-4 mb-6 text-center border-2 border-[#9e2a22] bg-[#fbe9e7] text-[#7a1c16]";
+        checkBox.innerHTML = `
+          <div class="font-black text-base sm:text-lg mb-1">☠ 幼年夭折・命數已盡</div>
+          <div class="text-xs sm:text-sm">很遺憾，在 ${(infantProb * 100).toFixed(1)}% 的幼年夭折風險檢定中未能倖存，尚未來得及長大成人。</div>
+        `;
+        actionArea.innerHTML = `
+          <button onclick="finishGame()" class="choice-btn px-8 py-3.5 rounded-xl bg-gradient-to-r from-[#4a3228] to-[#2b1b15] text-[#fbf5e8] font-bold text-base border-2 border-[#b89146] shadow-lg">
+            檢視結局判詞 ➔
+          </button>
+        `;
+      } else {
+        checkBox.className = "w-full max-w-2xl rounded-xl p-4 mb-6 text-center border-2 border-[#2d6a4f] bg-[#e8f5e9] text-[#1b4332]";
+        checkBox.innerHTML = `
+          <div class="font-black text-base sm:text-lg mb-1">✦ 平安長成・正式入世</div>
+          <div class="text-xs sm:text-sm">你順利度過幼年痘疹與災厄，帶著 <strong>${initPts} 分</strong> 初始氣運踏入大清紅塵！</div>
+        `;
+        actionArea.innerHTML = `
+          <button onclick="enterGameplay()" class="choice-btn px-8 py-3.5 rounded-xl bg-gradient-to-r from-[#9e2a22] to-[#781b15] text-[#fbf5e8] font-bold text-base sm:text-lg border-2 border-[#d4af37] shadow-lg">
+            踏入紅塵・開啟第一關 ➔
+          </button>
+        `;
+      }
+
+      showScreen("screen-命盤");
+    }
+
+    // 4. 進入八關互動遊玩
+    function enterGameplay() {
+      document.getElementById("hud-era").textContent = gameState.era.era_name;
+      document.getElementById("hud-role").textContent = gameState.role.role_name;
+      document.getElementById("hud-gender").textContent = gameState.gender === "M" ? "男" : "女";
+      document.getElementById("hud-trait").textContent = `特質：${gameState.trait.trait_name}`;
+
+      updateHudStats();
+      renderCurrentStage();
+      showScreen("screen-play");
+    }
+
+    // 更新頂部狀態列
+    function updateHudStats() {
+      const totalStages = gameState.eraEvents.length || 8;
+      const currentNo = Math.min(gameState.currentStageIdx + 1, totalStages);
+      const pct = Math.round((currentNo / totalStages) * 100);
+
+      document.getElementById("hud-stage-label").textContent = `第 ${currentNo} / ${totalStages} 關`;
+      document.getElementById("hud-stage-pct").textContent = `${pct}%`;
+      document.getElementById("hud-progress-bar").style.width = `${pct}%`;
+      document.getElementById("hud-score").textContent = gameState.score;
+
+      const hasShield = (gameState.trait.early_out_shield === true || String(gameState.trait.early_out_shield).toUpperCase() === "TRUE");
+      const shieldEl = document.getElementById("hud-shield");
+      if (hasShield && !gameState.shieldUsed) {
+        shieldEl.classList.remove("hidden");
+        shieldEl.textContent = "🛡️ 護盾可用";
+        shieldEl.className = "text-xs px-2.5 py-1 rounded bg-[#9e2a22] text-white font-bold";
+      } else if (hasShield && gameState.shieldUsed) {
+        shieldEl.classList.remove("hidden");
+        shieldEl.textContent = "🛡️ 護盾已耗盡";
+        shieldEl.className = "text-xs px-2.5 py-1 rounded bg-[#5c4d46] text-[#cbbeb8]";
+      } else {
+        shieldEl.classList.add("hidden");
+      }
+    }
+
+    // 渲染當前關卡與 A / B 按鈕
+    function renderCurrentStage() {
+      const ev = gameState.eraEvents[gameState.currentStageIdx];
+      if (!ev) {
+        finishGame();
+        return;
+      }
+
+      gameState.awaitingNext = false;
+      updateHudStats();
+
+      document.getElementById("event-badge").textContent = `第 ${ev.stage_no} 關`;
+      document.getElementById("event-id-tag").textContent = ev.event_id;
+      document.getElementById("event-title").textContent = ev.event_title;
+      document.getElementById("event-desc").textContent = ev.event_desc;
+
+      // 隱藏上一輪的結果匣與「下一關」按鈕，重新啟用 A/B 按鈕
+      document.getElementById("step-result-box").classList.add("hidden");
+      document.getElementById("next-stage-area").classList.add("hidden");
+      document.getElementById("choices-area").classList.remove("hidden");
+
+      const btnA = document.getElementById("btn-choice-a");
+      const btnB = document.getElementById("btn-choice-b");
+      btnA.disabled = false;
+      btnB.disabled = false;
+      btnA.classList.remove("opacity-40", "opacity-95");
+      btnB.classList.remove("opacity-40", "opacity-95");
+
+      // 尋找對應性別的 A 與 B 選項
+      const chA = findChoice(ev.event_id, gameState.gender, "A");
+      const chB = findChoice(ev.event_id, gameState.gender, "B");
+
+      document.getElementById("choice-a-text").textContent = chA ? chA.choice_text : "銳意進取，主動爭取先機";
+      document.getElementById("choice-b-text").textContent = chB ? chB.choice_text : "持重守成，謹慎避開風波";
+
+      // 只顯示成功率
+      if (chA) {
+        const pA = clampProb(Number(chA.win_prob) + Number(gameState.trait.win_prob_mod || 0));
+        document.getElementById("choice-a-hint").textContent = `成功率約 ${(pA * 100).toFixed(0)}%`;
+      }
+      if (chB) {
+        const pB = clampProb(Number(chB.win_prob) + Number(gameState.trait.win_prob_mod || 0));
+        document.getElementById("choice-b-hint").textContent = `成功率約 ${(pB * 100).toFixed(0)}%`;
+      }
+    }
+
+    function findChoice(eventId, gender, choiceId) {
+      let found = activeData.choices.find(
+        c => c.event_id === eventId && c.gender === gender && String(c.choice_id).toUpperCase() === choiceId
+      );
+      if (!found) {
+        found = activeData.choices.find(
+          c => c.event_id === eventId && String(c.choice_id).toUpperCase() === choiceId
+        );
+      }
+      return found;
+    }
+
+    function clampProb(p) {
+      return Math.min(0.95, Math.max(0.05, p));
+    }
+
+    // 5. 玩家點擊 A 或 B 按鈕
+    function makeChoice(choiceId) {
+      if (gameState.awaitingNext) return;
+      gameState.awaitingNext = true;
+
+      const ev = gameState.eraEvents[gameState.currentStageIdx];
+      const ch = findChoice(ev.event_id, gameState.gender, choiceId);
+
+      const baseProb = ch ? Number(ch.win_prob) : 0.5;
+      const effProb = clampProb(baseProb + Number(gameState.trait.win_prob_mod || 0));
+      const isWin = Math.random() <= effProb;
+
+      let rawDelta = 0;
+      if (isWin) {
+        rawDelta = (ch ? Number(ch.win_delta) : 2) + Number(gameState.trait.gain_mod || 0);
+        if (rawDelta < 1) rawDelta = 1;
+      } else {
+        const baseLoss = ch ? Number(ch.lose_delta) : -2;
+        const lossMod = Number(gameState.trait.loss_mod || 0);
+        rawDelta = baseLoss - lossMod;
+        if (rawDelta > -1) rawDelta = -1;
+      }
+
+      let newScore = gameState.score + rawDelta;
+      let shieldTriggered = false;
+      const hasShield = (gameState.trait.early_out_shield === true || String(gameState.trait.early_out_shield).toUpperCase() === "TRUE");
+
+      if (newScore <= 0) {
+        if (hasShield && !gameState.shieldUsed) {
+          newScore = 1;
+          gameState.shieldUsed = true;
+          shieldTriggered = true;
+        } else {
+          newScore = 0;
+        }
+      }
+
+      gameState.score = newScore;
+      updateHudStats();
+
+      // 鎖定按鈕視覺
+      const btnA = document.getElementById("btn-choice-a");
+      const btnB = document.getElementById("btn-choice-b");
+      btnA.disabled = true;
+      btnB.disabled = true;
+      if (choiceId === "A") {
+        btnA.classList.add("opacity-95");
+        btnB.classList.add("opacity-40");
+      } else {
+        btnB.classList.add("opacity-95");
+        btnA.classList.add("opacity-40");
+      }
+
+      // 顯示本關結算回饋
+      const resBox = document.getElementById("step-result-box");
+      const badgeEl = document.getElementById("res-outcome-badge");
+      const deltaEl = document.getElementById("res-delta-text");
+      const narrEl = document.getElementById("res-narrative");
+      const shieldEl = document.getElementById("res-shield-notice");
+
+      resBox.classList.remove("hidden");
+      if (isWin) {
+        resBox.className = "mt-5 rounded-xl p-4 border-2 border-[#2d6a4f] bg-[#edf7ed] animate-fade-up";
+        badgeEl.className = "px-2.5 py-0.5 rounded text-xs font-bold bg-[#2d6a4f] text-white";
+        badgeEl.textContent = `抉擇 ${choiceId} ・ 順遂成事`;
+        deltaEl.className = "text-base sm:text-lg font-black text-[#1b4332]";
+        deltaEl.textContent = `+${rawDelta} 分（現為 ${newScore} 分）`;
+        narrEl.textContent = ch && ch.win_narrative ? ch.win_narrative : "此番謀劃順風順水，家業聲望更上一層樓！";
+      } else {
+        resBox.className = "mt-5 rounded-xl p-4 border-2 border-[#9e2a22] bg-[#fdf0ef] animate-fade-up";
+        badgeEl.className = "px-2.5 py-0.5 rounded text-xs font-bold bg-[#9e2a22] text-white";
+        badgeEl.textContent = `抉擇 ${choiceId} ・ 時運受挫`;
+        deltaEl.className = "text-base sm:text-lg font-black text-[#9e2a22]";
+        deltaEl.textContent = `${rawDelta} 分（現為 ${newScore} 分）`;
+        narrEl.textContent = ch && ch.lose_narrative ? ch.lose_narrative : "局勢突變、事與願違，折損了些許家底與威望。";
+      }
+
+      if (shieldTriggered) {
+        shieldEl.classList.remove("hidden");
+        shieldEl.textContent = `🛡️ 【${gameState.trait.trait_name}】保命金盾發動！在絕境中硬生生保住 1 分性命！`;
+      } else {
+        shieldEl.classList.add("hidden");
+      }
+
+      // 寫入生平紀錄
+      gameState.history.push({
+        stageNo: ev.stage_no,
+        title: ev.event_title,
+        choiceId,
+        choiceText: ch ? ch.choice_text : choiceId,
+        isWin,
+        delta: rawDelta,
+        scoreAfter: newScore,
+        shieldTriggered
+      });
+
+      // 判斷是否提前出局或已至最後一關
+      const nextArea = document.getElementById("next-stage-area");
+      const nextBtn = document.getElementById("btn-next-stage");
+      nextArea.classList.remove("hidden");
+
+      if (newScore <= 0) {
+        gameState.earlyOut = true;
+        nextBtn.textContent = "氣數已盡・前往結局判詞 ➔";
+        nextBtn.className = "choice-btn w-full sm:w-auto px-10 py-3.5 rounded-xl bg-gradient-to-r from-[#4a1c1a] to-[#260d0c] text-[#f5ebd6] font-bold text-base sm:text-lg border-2 border-[#b89146] shadow-lg";
+      } else if (gameState.currentStageIdx >= gameState.eraEvents.length - 1) {
+        nextBtn.textContent = "八關圓滿・揭曉最終命運 ➔";
+        nextBtn.className = "choice-btn w-full sm:w-auto px-10 py-3.5 rounded-xl bg-gradient-to-r from-[#9e2a22] to-[#731913] text-[#fbf5e8] font-bold text-base sm:text-lg border-2 border-[#d4af37] shadow-lg";
+      } else {
+        nextBtn.textContent = `踏入第 ${gameState.currentStageIdx + 2} 關 ➔`;
+        nextBtn.className = "choice-btn w-full sm:w-auto px-10 py-3.5 rounded-xl bg-gradient-to-r from-[#7a542e] to-[#54371b] text-[#fbf5e8] font-bold text-base sm:text-lg border-2 border-[#d4af37] shadow-lg";
+      }
+    }
+
+    function proceedNextStage() {
+      if (gameState.earlyOut || gameState.score <= 0 || gameState.currentStageIdx >= gameState.eraEvents.length - 1) {
+        finishGame();
+      } else {
+        gameState.currentStageIdx += 1;
+        renderCurrentStage();
+      }
+    }
+
+    // 6. 匹配結局
+    function matchEnding(score, earlyOut, infantDeath) {
+      const ends = activeData.endings;
+      if (infantDeath) {
+        return ends.find(e => e.infant_death === true || String(e.infant_death).toUpperCase() === "TRUE") || ends[0];
+      }
+      if (earlyOut || score <= 0) {
+        return ends.find(e => e.early_out === true || String(e.early_out).toUpperCase() === "TRUE") || ends[1];
+      }
+      const normalEnds = ends.filter(
+        e => !(e.infant_death === true || String(e.infant_death).toUpperCase() === "TRUE") &&
+             !(e.early_out === true || String(e.early_out).toUpperCase() === "TRUE")
+      );
+      const matched = normalEnds.find(e => score >= Number(e.min_score) && score <= Number(e.max_score));
+      return matched || normalEnds[normalEnds.length - 1] || ends[0];
+    }
+
+    // 7. 自動回傳完整局數結果至 Google 試算表後台（含防重複送出與翻身指標）
+    function submitGameLog(endingId, netChange) {
+      if (hasLoggedResult) return;
+      if (!TELEMETRY_URL || TELEMETRY_URL.startsWith("YOUR_")) return;
+      hasLoggedResult = true;
+
+      const tierCode = gameState.role ? gameState.role.tier_group : "";
+      const originRank = TIER_RANK_MAP[tierCode] || 0;
+      const outcomeRank = ENDING_RANK_MAP[endingId] || 0;
+      const socialMobility = (gameState.infantDeath || gameState.earlyOut || outcomeRank === 0)
+        ? null
+        : (outcomeRank - originRank);
+
+      const payload = {
+        era_id: gameState.era ? gameState.era.era_id : "",
+        era_name: gameState.era ? gameState.era.era_name : "",
+        gender: gameState.gender,
+        tier_group: tierCode,
+        role_name: gameState.role ? gameState.role.role_name : "",
+        trait_name: gameState.trait ? gameState.trait.trait_name : "",
+        init_pts: gameState.initPts,
+        final_score: gameState.score,
+        net_change: gameState.infantDeath ? 0 : netChange,
+        ending_id: endingId,
+        origin_tier_rank: originRank,
+        ending_tier_rank: outcomeRank,
+        social_mobility: socialMobility,
+        upward_mobile: socialMobility !== null && socialMobility > 0 ? 1 : 0,
+        history: gameState.history
+      };
+
+      fetch(TELEMETRY_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      }).catch(function(err) {
+        console.warn("後台紀錄回傳失敗：", err);
+      });
+    }
+
+    function finishGame() {
+      const ed = matchEnding(gameState.score, gameState.earlyOut, gameState.infantDeath);
+      const net = gameState.infantDeath ? 0 : (gameState.score - gameState.initPts);
+
+      // 回傳本局完整遊玩結果至 Google 試算表後台
+      submitGameLog(ed.ending_id, net);
+
+      document.getElementById("ending-seal").textContent = `${gameState.era.era_name} ・ ${gameState.role.role_name}`;
+      document.getElementById("ending-title").textContent = ed.title;
+      document.getElementById("ending-subtitle").textContent =
+        `性別：${gameState.gender === "M" ? "男" : "女"} ｜ 出身階層：${formatTierName(gameState.role.tier_group)} ｜ 特質：${gameState.trait.trait_name}`;
+
+      document.getElementById("end-init-score").textContent = `${gameState.initPts} 分`;
+      document.getElementById("end-final-score").textContent = `${gameState.score} 分`;
+
+      const netEl = document.getElementById("end-net-change");
+      if (gameState.infantDeath) {
+        netEl.textContent = "未入關";
+        netEl.className = "text-lg sm:text-2xl font-bold text-[#7d6146]";
+      } else if (net >= 0) {
+        netEl.textContent = `+${net} 分`;
+        netEl.className = "text-lg sm:text-2xl font-bold text-[#1f5c3d]";
+      } else {
+        netEl.textContent = `${net} 分`;
+        netEl.className = "text-lg sm:text-2xl font-bold text-[#9e2a22]";
+      }
+
+      document.getElementById("ending-desc").textContent = ed.desc;
+
+      // 渲染生平歷程清單
+      const histList = document.getElementById("history-list");
+      document.getElementById("history-count").textContent = gameState.history.length;
+      if (gameState.history.length === 0) {
+        histList.innerHTML = `<div class="text-[#6e5338] italic">尚未歷經紅塵關卡便已謝幕。</div>`;
+      } else {
+        histList.innerHTML = gameState.history.map(item => `
+          <div class="bg-[#fbf7ee] border border-[#d6c39c] rounded-lg p-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
+            <div>
+              <span class="font-bold text-[#3a2218]">第${item.stageNo}關・${item.title}</span>
+              <div class="text-xs text-[#5e4128]">選擇 [${item.choiceId}]：${item.choiceText}</div>
+            </div>
+            <div class="text-right shrink-0">
+              <span class="px-2 py-0.5 rounded text-xs font-bold ${item.isWin ? 'bg-[#e6f4ea] text-[#1e7e34]' : 'bg-[#fce8e6] text-[#c5221f]'}">
+                ${item.isWin ? '成' : '敗'} ${item.delta >= 0 ? '+' + item.delta : item.delta}分
+              </span>
+              <span class="text-xs text-[#6e5338] ml-1">→ ${item.scoreAfter}分</span>
+            </div>
+          </div>
+        `).join("");
+      }
+
+      showScreen("screen-ending");
+    }
+
+    function resetToStart() {
+      hasLoggedResult = false;
+      gameState = {
+        gender: "M",
+        era: null,
+        role: null,
+        trait: null,
+        initPts: 10,
+        score: 10,
+        shieldUsed: false,
+        infantDeath: false,
+        earlyOut: false,
+        eraEvents: [],
+        currentStageIdx: 0,
+        awaitingNext: false,
+        history: []
+      };
+      showScreen("screen-start");
+    }
+
+    // 打開古風退出確認視窗
+    function confirmQuitToHome() {
+      const modal = document.getElementById("quit-modal");
+      modal.classList.remove("hidden");
+    }
+
+    // 關閉古風退出確認視窗
+    function closeQuitModal() {
+      const modal = document.getElementById("quit-modal");
+      modal.classList.add("hidden");
+    }
+
+    // 確認退出：關閉彈窗、重置狀態並回到最初開啟命盤主畫面
+    function executeQuitToHome() {
+      closeQuitModal();
+      resetToStart();
+    }
+  </script>
+</body>
+</html>
