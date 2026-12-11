@@ -8,7 +8,7 @@
 | 日期 | 12/09 |
 | 作業系統與 R、Python 版本 | Windows；R 4.6.2；Python 3.13.18（經 R 的 reticulate 呼叫） |
 | 下載的版本(ZIP 檔名或 commit) | 115-1_StatSoft_G0-_Final-main (3).zip（12/09 下載，commit d8acc60） |
-| 執行的指令 | 解壓縮 → RStudio 重新啟動 R → 選專案根資料夾為工作目錄 → `reticulate::source_python("R script/v3.0.py")` |
+| 執行的指令 | 解壓縮 → Session → Restart R → Session → Set Working Directory → Choose Directory 選專案資料夾（點進去直到看得到 R script、data 等資料夾）→ 在Console輸入`reticulate::source_python("R script/v3.0.py")` |
 | 結果(成功或哪裡失敗) | 成功執行，6 張表都讀到。檢核發現 endings_3.0.csv 有 11 列空白（empty_or_NA = 77）、events_3.0.csv 有 1 個空欄（empty_or_NA = 24）；修正後重跑，6 張表 empty_or_NA 全為 0 |
 | 失敗後的修正 | 資料表修正（不影響 R 模擬結果）：刪除 endings_3.0.csv 多餘的 11 列空白、events_3.0.csv 多餘的空欄（6 欄→5 欄）。第 1 次上傳未成功刪除空白列，第 2 次上傳後重跑通過 |
 
@@ -20,7 +20,7 @@
 | 日期 | 12/09 |
 | 作業系統與 R、Python 版本 | Windows；R 4.6.2；Python 3.13.18（由 R 檔直接呼叫 python） |
 | 下載的版本(ZIP 檔名或 commit) | 115-1_StatSoft_G0-_Final-main (3).zip（12/09 下載，commit d8acc60） |
-| 執行的指令 | 解壓縮 → `setwd("<解壓縮後的專案資料夾>")` → `source("R script/analysis_v3.0(No need installation).R")` |
+| 執行的指令 | 解壓縮 → Session → Restart R → Session → Set Working Directory → Choose Directory 選專案資料夾（點進去直到看得到 R script、data 等資料夾）→ 在Console輸入`source("R script/analysis_v3.0(No need installation).R")` |
 | 結果(成功或哪裡失敗) | 成功。Step 1 資料表檢核 6 張表 empty_or_NA 全為 0；Step 2 N = 28,455、整體翻身率 44.09%，與資料表修正前一致；圖表輸出到 output/v3.0/ |
 | 失敗後的修正 | 第一次失敗：在 ZIP 預覽視窗直接打開 R 檔，找不到專案根資料夾 → 先完整解壓縮再執行。第二次失敗：舊的 QING_PROJECT_ROOT 還指到舊資料夾 → 重新啟動 R 後再執行 |
 
