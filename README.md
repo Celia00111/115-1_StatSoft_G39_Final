@@ -57,6 +57,7 @@
 | `report/` | 期末報告（Word 與 PDF） |
 | `slides/` | 期末簡報（PPTX 與 PDF） |
 | `video/` | 影片連結、字幕與文字稿 |
+| `game/` | 第三版遊戲（`index.html`）與後台說明（`backend/`） |
 
 最終採用（v3.0）資料表的欄位說明請看 [`docs/data_dictionary.md`](docs/data_dictionary.md)，版本差異請看 [`docs/changelog.md`](docs/changelog.md)。
 
@@ -119,7 +120,7 @@
 
 1. 打開 RStudio，選單 **Session → Restart R**。
 2. **Session → Set Working Directory → Choose Directory**，選解壓縮後的專案資料夾（要點進去，直到看得到 `R script`、`data` 等資料夾才對）。
-3. 在 Console 輸入並按 Enter：`reticulate::source_python("R script/v3.0.py")`
+3. （第一次使用，先在 Console 輸入 `install.packages("reticulate")` 安裝 reticulate 套件。）在 Console 輸入並按 Enter：`reticulate::source_python("R script/v3.0.py")`
 4. 第一次執行時，reticulate 會自動下載 Python，需要網路，請等一下。
 5. 成功時，6 張表全部出現 `[OK]`，且 empty_or_NA=0。
 
