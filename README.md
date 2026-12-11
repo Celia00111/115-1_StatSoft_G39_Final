@@ -61,7 +61,7 @@
 
 最終採用（v3.0）資料表的欄位說明請看 [`docs/data_dictionary.md`](docs/data_dictionary.md)，版本差異請看 [`docs/changelog.md`](docs/changelog.md)。
 
-# 遊戲網站
+## 遊戲網站
 
 - 遊戲網址：[點此開啟遊戲](https://sites.google.com/view/rebirth-to-the-qing-dynasty/full-page-embed)
 - 遊戲程式：`game/`
@@ -87,7 +87,7 @@
 | Python 版本 | 3.13.18 |
 | 測試者 | 謝佳渝 |
 | 執行時間 | 約 6 秒 |
-| 測試結果 | 成功（6 張表全部出現 OK，且 empty_or_NA=0。） |
+| 測試結果 | 成功（6 張表全部出現 OK，且 empty_or_NA=0）。 |
 
 ### 預期結果
 
@@ -120,9 +120,10 @@
 
 1. 打開 RStudio，選單 **Session → Restart R**。
 2. **Session → Set Working Directory → Choose Directory**，選解壓縮後的專案資料夾（要點進去，直到看得到 `R script`、`data` 等資料夾才對）。
-3. （第一次使用，先在 Console 輸入 `install.packages("reticulate")` 安裝 reticulate 套件。）在 Console 輸入並按 Enter：`reticulate::source_python("R script/v3.0.py")`
-4. 第一次執行時，reticulate 會自動下載 Python，需要網路，請等一下。
-5. 成功時，6 張表全部出現 `[OK]`，且 empty_or_NA=0。
+3. （第一次使用才需要）先在 Console 輸入 `install.packages("reticulate")`，安裝 reticulate 套件。
+4. 在 Console 輸入並按 Enter：`reticulate::source_python("R script/v3.0.py")`
+5. 第一次執行時，reticulate 會自動下載 Python，需要網路，請等一下。
+6. 成功時，6 張表全部出現 `[OK]`，且 empty_or_NA=0。
 
 ### 二、模擬與統計分析（R）
 
