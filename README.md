@@ -101,7 +101,7 @@
 ## 已知問題
 
 - 執行 R 分析時，程式會先清空 `output/v3.0/` 再重新輸出；若有手動放進去的檔案（例如檢核結果），重跑前請先備份。
-- 分析程式有兩份：正式版為不用安裝套件版（`R script/analysis_v3.0(No need installation).R`）；另一份為原始版（需安裝 dplyr、tidyr、ggplot2、reticulate），僅供對照，執行步驟見 [AI skill 文件](docs/skills/qing-data-validation-and-mobility-pipeline/SKILL.md)
+- 分析程式有兩份：正式版為不用安裝套件版（`R script/analysis_v3.0(No need installation).R`）；另一份為原始版（需安裝 dplyr、tidyr、ggplot2、reticulate），僅供對照，執行步驟見 [AI skill 文件](docs/skills/qing-data-validation-and-mobility-pipeline/SKILL.md)第 4 節「執行步驟」
 
 ## 如何執行
 
@@ -141,7 +141,7 @@ Console 應看到 `N = 28455`、`Effective mobility = 44.09%`、各因素的翻�
 
 這個檔案只用 R 內建功能，不需要安裝任何套件。它開頭會順便呼叫電腦裡的 Python 做一次「一、資料表檢核」；電腦沒有 Python 時會顯示 `Skip Python check`，分析照常執行。
 
-> 想使用原始版（需安裝套件），請看 [AI skill 文件](docs/skills/qing-data-validation-and-mobility-pipeline/SKILL.md) 的「執行步驟」。
+> 想使用原始版（需安裝套件），請看 [AI skill 文件](docs/skills/qing-data-validation-and-mobility-pipeline/SKILL.md) 第 4 節「執行步驟」。
 
 ### 查看結果（在 `output/v3.0/`）
 
