@@ -28,9 +28,11 @@
 | 日期 | 要完成的事 |
 |---|---|
 | 12/03 | AI workflow 圖、基準方法、第一個驗證案例 |
-| 12/07 | 遊戲程式定稿 |
+| 12/07 | （組內約定）遊戲程式定稿 |
 | 12/11 23:59 | AI skill 兩次使用案例、prompt 與修正紀錄 |
+| 12/17 | （組內約定）完整測試（獨立重跑、網站、簡報與影片草稿、權利檢查） |
 | 12/18 23:59 | 成果定稿（非作者獨立重跑、網站、簡報與影片草稿 final-v1.0） |
+| 12/19 至 12/22 | 全班互評（每人各自評完所有其他組） |
 | 12/27 23:59 | 個人反思 |
 
 ## 目前進度
@@ -55,7 +57,7 @@
 | `R script/` | R 與 Python 程式：`analysis_v3.0(No need installation).R`（正式版，最終版模擬與統計分析）、`analysis_v3.0.R`（原始版，需安裝套件）、`v3.0.py`（Python 資料表檢核）、`game_v1.0.R`、`game_v2.0.R`（前兩版 R 遊戲，僅作版本紀錄） |
 | `python/` | 說明檔（Python 檢核程式本體在 `R script/v3.0.py`） |
 | `output/v1.0/`、`output/v2.0/`、`output/v3.0/` | 各版本的分析結果；v3.0 含 R 分析輸出的圖，以及資料表修正前後的 Python 檢核輸出（`python_check_before.txt`、`python_check_after.txt`） |
-| `docs/` | 會議記錄、AI 使用紀錄（含 vibe coding)、分工表、資料字典、版本變更紀錄、重跑紀錄、GitHub 操作手冊、歷史考證 Excel，另有 `skills/` 放 AI skill 文件  |
+| `docs/` | 會議記錄、AI 使用紀錄（含 vibe coding)、分工表、資料字典、版本變更紀錄、授權清單、重跑紀錄、GitHub 操作手冊、歷史考證 Excel，另有 `skills/` 放 AI skill 文件  |
 | `report/` | 期末報告（Word 與 PDF） |
 | `slides/` | 期末簡報（PPTX 與 PDF） |
 | `video/` | 影片連結、字幕與文字稿 |
@@ -99,12 +101,20 @@
 | Python 資料表檢核 | 6 張表全部出現 `[OK]`，`empty_or_NA=0`；各項機率加總為 1.0000；選項 A/B 不成對 0 組；勝率範圍 0.440 到 0.824 |
 
 - **隨機種子**：`seed = 3000`；每種策略模擬 10,000 局（共 30,000 局）。
-- 同一台電腦、相同 seed，重跑結果一致。分析與檢核只在 Windows 測試。
+- **數值容差**：相同 seed 與相同程式，在同一台電腦的結果完全一致。換電腦重跑時，以「翻身率到小數點後兩位與上表一致」為通過標準；我們只在 Windows 11、R 4.6.2 測試過。
+- **成本與使用限制**：全部免費，不需要帳號或 API。遊戲與資料僅供課堂學習與展示。
+- **離線備援**：
+  - R 分析：ZIP 下載後不需要網路，可離線執行。
+  - Python 檢核：第一次需要網路下載 Python。離線時可以改成：(1) 先在有網路的地方執行一次；或 (2) 先自行安裝 Python，再照「二、模擬與統計分析（R）」的步驟執行正式版 R，它會呼叫電腦裡的 Python 做檢核。電腦沒有 Python 時，檢核會被跳過，分析照常執行。
+  - 結果對照：`output/v3.0/` 已附上我們跑出的圖，無法重跑時可以先對照。
+  - 網頁遊戲：需要網路才能正常顯示。沒有網路時，可以看影片裡的遊戲畫面。
+- **測試方法**：非作者以下載的 ZIP 依 README 重跑，包含 Python 資料表檢核（空值、機率加總、選項 A/B 配對）與 R 分析，見 [`docs/repro_test_log.md`](docs/repro_test_log.md)；AI skill 另有正常與缺檔兩個測試案例，見 [AI skill 文件](docs/skills/qing-data-validation-and-mobility-pipeline/SKILL.md) 第 7 節。
+- **環境鎖定**：正式版（`analysis_v3.0(No need installation).R`）只用 R 內建功能，不需要安裝套件，所以沒有 R 的套件清單檔（`renv.lock`）。「一、資料表檢核」是在 R 裡用 reticulate 套件啟動 Python 程式，所以要先安裝 reticulate（安裝方式見該節）；Python 程式本身只用內建模組（`pathlib`、`csv`、`os`），不需要另外 `pip install`，所以沒有 `requirements.txt`。原始版需安裝的套件見 [AI skill 文件](docs/skills/qing-data-validation-and-mobility-pipeline/SKILL.md) 第 4 節「執行步驟」。
 
 ## 已知問題
 
 - 執行 R 分析時，程式會先清空 `output/v3.0/` 再重新輸出；若有手動放進去的檔案（例如檢核結果），重跑前請先備份。
-- 分析程式有兩份：正式版為不用安裝套件版（`R script/analysis_v3.0(No need installation).R`）；另一份為原始版（需安裝 dplyr、tidyr、ggplot2、reticulate），僅供對照，執行步驟見 [AI skill 文件](docs/skills/qing-data-validation-and-mobility-pipeline/SKILL.md)第 4 節「執行步驟」
+- 分析程式有兩份：正式版為不用安裝套件版（`R script/analysis_v3.0(No need installation).R`）；另一份為原始版（需安裝 dplyr、tidyr、ggplot2、reticulate），僅供對照，執行步驟見 [AI skill 文件](docs/skills/qing-data-validation-and-mobility-pipeline/SKILL.md)第 4 節「執行步驟」。
 
 ## 如何執行
 
@@ -165,9 +175,12 @@ Console 應看到 `N = 28455`、`Effective mobility = 44.09%`、各因素的翻�
 | `Cannot locate project root` | 在 ZIP 預覽視窗打開檔案，或工作資料夾選錯 | 先完整解壓縮，再重新「Set Working Directory」選專案資料夾 |
 | 結果裡 `Dir:` 顯示的路徑不是你現在的專案資料夾 | 之前跑過別份（舊的）專案，R 還記得舊資料夾的位置 | 選單 **Session → Restart R**，再從「設定工作目錄」那步重新做一次 |
 
-## 參數與資料說明
+## 資料來源與授權
 
-- 參數分兩類：「史料+出處」與「設計假設」。尚未查證的一律視為設計假設。
+- 資料表（`data/v3.0/`）是遊戲用的參數，不是外部下載的資料集。內容由組員與 AI 協作產生：AI 協助產生劇情、選項與參數的草稿，組員依史實檢查與調整。AI 的使用紀錄見 [`docs/AI_usage_log.md`](docs/AI_usage_log.md)。
+- 參數分兩類：「史料＋出處」與「設計假設」。史料出處與查證結果（朝代、角色、事件、選項）整理成歷史考證資料，放在書面報告最後面（`report/`）；完整表格見 [`docs/historical_check.xlsx`](docs/historical_check.xlsx)。尚未查證的一律視為設計假設。
+- 本專案使用的第三方素材與授權，見 [`docs/license_list.md`](docs/license_list.md)。
+- 資料全部可公開，沒有受限資料，因此不需要另外提供取得程序或合成示例。
 
 ## 協作規則
 1. 每項工作都有 Issue，認領後再做；完成後在 Issue 貼連結，由查證人留言確認再關閉。
