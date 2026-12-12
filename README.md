@@ -56,7 +56,7 @@
 | `data/v3.0/` | 第三版（最終版）遊戲的 6 張資料表（`*_3.0.csv`） |
 | `R script/` | R 與 Python 程式：`analysis_v3.0(No need installation).R`（正式版，最終版模擬與統計分析）、`analysis_v3.0.R`（原始版，需安裝套件）、`v3.0.py`（Python 資料表檢核）、`game_v1.0.R`、`game_v2.0.R`（前兩版 R 遊戲，僅作版本紀錄） |
 | `output/v1.0/`、`output/v2.0/`、`output/v3.0/` | 各版本的分析結果；v3.0 含 R 分析輸出的數據和圖，以及資料表修正前後的 Python 檢核輸出（`python_check_before.txt`、`python_check_after.txt`） |
-| `docs/` | 會議記錄、AI 使用紀錄（含 vibe coding)、分工表、資料字典、版本變更紀錄、授權清單、重跑紀錄、GitHub 操作手冊、歷史考證 Excel，另有 `skills/` 放 AI skill 文件  |
+| `docs/` | 會議記錄、AI 使用紀錄（含 vibe coding)、AI workflow、簡單基準與驗證案例、提案表、分工表、資料字典、版本變更紀錄、授權清單、重跑紀錄、GitHub 操作手冊、歷史考證 Excel，另有 `skills/` 放 AI skill 文件  |
 | `report/` | 期末報告（Word 與 PDF） |
 | `slides/` | 期末簡報（PPTX 與 PDF） |
 | `video/` | 影片連結、字幕與文字稿 |
@@ -107,8 +107,8 @@
   - Python 檢核：第一次需要網路下載 Python。離線時可以改成：(1) 先在有網路的地方執行一次；或 (2) 先自行安裝 Python，再照「二、模擬與統計分析（R）」的步驟執行正式版 R，它會呼叫電腦裡的 Python 做檢核。電腦沒有 Python 時，檢核會被跳過，分析照常執行。
   - 結果對照：`output/v3.0/` 已附上我們跑出的圖，無法重跑時可以先對照。
   - 網頁遊戲：需要網路才能正常顯示。沒有網路時，可以看影片裡的遊戲畫面。
-- **測試方法**：非作者以下載的 ZIP 依 README 重跑，包含 Python 資料表檢核（空值、機率加總、選項 A/B 配對）與 R 分析，見 [`docs/repro_test_log.md`](docs/repro_test_log.md)；AI skill 另有正常與缺檔兩個測試案例，見 [AI skill 文件](docs/skills/qing-data-validation-and-mobility-pipeline/SKILL.md) 第 7 節。
-- **環境鎖定**：正式版（`analysis_v3.0(No need installation).R`）只用 R 內建功能，不需要安裝套件，所以沒有 R 的套件清單檔（`renv.lock`）。「一、資料表檢核」是在 R 裡用 reticulate 套件啟動 Python 程式，所以要先安裝 reticulate（安裝方式見該節）；Python 程式本身只用內建模組（`pathlib`、`csv`、`os`），不需要另外 `pip install`，所以沒有 `requirements.txt`。原始版需安裝的套件見 [AI skill 文件](docs/skills/qing-data-validation-and-mobility-pipeline/SKILL.md) 第 4 節「執行步驟」。
+- **測試方法**：非作者以下載的 ZIP 依 README 重跑，包含 Python 資料表檢核（空值、機率加總、選項 A/B 配對）與 R 分析。
+- **環境鎖定**：正式版（`analysis_v3.0(No need installation).R`）只用 R 內建功能，不需要安裝套件，所以沒有 R 的套件清單檔（`renv.lock`）。「一、資料表檢核」是在 R 裡用 reticulate 套件啟動 Python 程式，所以要先安裝 reticulate（安裝方式見該節）；Python 程式本身只用內建模組（`pathlib`、`csv`、`os`），不需要另外 `pip install`，所以沒有 `requirements.txt`。
 
 ## 已知問題
 
