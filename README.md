@@ -62,7 +62,7 @@
 | `video/` | 影片連結、字幕與文字稿 |
 | `game/` | 第三版遊戲（`index.html`）與後台說明（`backend/`） |
 
-最終採用（v3.0）資料表的欄位說明請看 [`docs/data_dictionary.md`](docs/data_dictionary.md)，版本差異請看 [`docs/changelog.md`](docs/changelog.md)。
+最終採用（v3.0）資料表的欄位說明請看 [`docs/data_dictionary.md`](docs/data_dictionary.md)，資料表與程式版本變化請看 [`docs/changelog.md`](docs/changelog.md)。
 
 ## 遊戲網站
 
