@@ -112,7 +112,7 @@
 
 ## 已知問題
 
-- 執行 R 分析時，程式會先清空 `output/v3.0/` 再重新輸出；若有手動放進去的檔案（例如檢核結果），重跑前請先備份。
+- 執行 R 分析時，程式會先清空 `output/v3.0/` 再重新輸出；若有手動放進去的檔案，重跑前請先備份。
 - 分析程式有兩份：正式版為不用安裝套件版（`R script/analysis_v3.0(No need installation).R`）；另一份為原始版（需安裝 dplyr、tidyr、ggplot2、reticulate），僅供對照，執行步驟見 [AI skill 文件](docs/skills/qing-data-validation-and-mobility-pipeline/SKILL.md)第 4 節「執行步驟」。
 
 ## 如何執行
