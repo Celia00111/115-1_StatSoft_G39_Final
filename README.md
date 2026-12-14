@@ -177,7 +177,7 @@ Console 應看到 `N = 28455`、`Effective mobility = 44.09%`、各因素的翻�
 ## 資料來源與授權
 
 - 資料表（`data/v3.0/`）是遊戲用的參數，不是外部下載的資料集。內容由組員與 AI 協作產生：AI 協助產生劇情、選項與參數的草稿，組員依史實檢查與調整。AI 的使用紀錄見 [`docs/AI_usage_log.md`](docs/AI_usage_log.md)。
-- 參數分兩類：「史料＋出處」與「設計假設」。史料出處與查證結果（朝代、角色、事件、選項）整理成歷史考證資料，放在書面報告最後面（`report/`）；完整表格見 [`docs/historical_check.xlsx`](docs/historical_check.xlsx)。尚未查證的一律視為設計假設。
+- 參數分兩類：「史料＋出處」與「設計假設」。史料出處（朝代、角色、事件、選項）整理成歷史考證資料，放在書面報告最後面（`report/`）；完整表格見 [`docs/historical_check.xlsx`](docs/historical_check.xlsx)。尚未查證的一律視為設計假設。
 - 本專案使用的第三方素材與授權，見 [`docs/license_list.md`](docs/license_list.md)。
 - 資料全部可公開，沒有受限資料，因此不需要另外提供取得程序或合成示例。
 
