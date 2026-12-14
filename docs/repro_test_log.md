@@ -7,7 +7,7 @@
 | 測試者 | 謝佳渝（非 Python 檢核程式作者） |
 | 日期 | 12/09 |
 | 作業系統與 R、Python 版本 | Windows 11；R 4.6.2；Python 3.13.18（經 R 的 reticulate 呼叫） |
-| 下載的版本(ZIP 檔名或 commit) | 115-1_StatSoft_G0-_Final-main (3).zip（12/09 下載，commit d8acc60） |
+| 下載的版本(ZIP 檔名或 commit) | 首次檢核讀到的是舊資料夾 115-1_StatSoft_G0-_Final-main (2)（資料表修正前版本）；修正後重新下載 115-1_StatSoft_G0-_Final-main (3).zip（12/09 下載，commit d8acc60）重跑 |
 | 執行的指令 | 解壓縮 → Session → Restart R → Session → Set Working Directory → Choose Directory 選專案資料夾（點進去直到看得到 R script、data 等資料夾）→ 在Console輸入`reticulate::source_python("R script/v3.0.py")` |
 | 結果(成功或哪裡失敗) | 成功執行，6 張表都讀到。檢核發現 endings_3.0.csv 有 11 列空白（empty_or_NA = 77）、events_3.0.csv 有 1 個空欄（empty_or_NA = 24）；修正後重跑，6 張表 empty_or_NA 全為 0 |
 | 失敗後的修正 | 資料表修正（不影響 R 模擬結果）：刪除 endings_3.0.csv 多餘的 11 列空白、events_3.0.csv 多餘的空欄（6 欄→5 欄）。第 1 次上傳未成功刪除空白列，第 2 次上傳後重跑通過 |
