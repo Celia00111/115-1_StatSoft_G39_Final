@@ -45,7 +45,7 @@ description: Validate v3.0 Qing dynasty simulation CSV datasets with Python and 
 * **禁止事項**：
   * 嚴禁在缺少必要 CSV 檔案或欄位時硬行產出誤導性的統計圖表。
   * 技能僅負責自動化資料檢核、模擬與統計計算，**不可自行宣告統計結論或因果推論正確**，所有分析解釋與研究限制仍須由研究者審核。
-* **版本說明**：本技能依「需安裝套件版」（`R script/analysis_v3.0.R`）撰寫，執行方式為步驟 3 手動呼叫 `run_qing_v3_pipeline()`。專案正式採用「不用安裝套件版」（`R script/analysis_v3.0_no_install.R`），該版以 Source 執行即自動完成資料檢核與統計分析，不需要步驟 3。
+* **版本說明**：本技能依「需安裝套件版」（`R script/analysis_v3.0.R`）撰寫，執行方式為步驟 3 手動呼叫 `run_qing_v3_pipeline()`。專案正式採用「不用安裝套件版」（`analysis_v3.0(No need installation).R`），該版以 Source 執行即自動完成資料檢核與統計分析，不需要步驟 3。
 
 ## 6. 驗證方式與失敗處理
 * **通過驗證條件**：
