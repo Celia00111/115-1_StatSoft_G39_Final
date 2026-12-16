@@ -1,0 +1,3 @@
+# 本專案的 Python 程式（R script/v3.0.py）只使用內建模組：pathlib、csv、os
+# 不需要安裝任何第三方套件，因此本檔沒有列出套件
+# 測試環境：Python 3.13.18
