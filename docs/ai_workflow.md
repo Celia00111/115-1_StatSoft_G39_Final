@@ -7,6 +7,21 @@
 - **AI 負責的任務**：依據自然語言需求與規格產生或修改資料品質檢核腳本（`v3.0.py`）、管線串接與統計分析腳本（`analysis_v3.0.R`）、技能規格書（`SKILL.md`），並在測試階段協助定位問題與提出修正方案。
 - **人工把關的任務**：構思專案腳本細節、掌握研究問題與統計定義（如翻身率 `upward_mobile` 母體排除 `G_PALACE`、保留 `END_0` 與 `END_5`）、審核跨環境路徑與防呆邏輯、決定測試隔離方式，並對最終分析結論與研究限制負責。
 
+### 流程圖
+
+```mermaid
+flowchart TD
+    P["① 規劃（Plan）<br/>AI：草擬 Python 檢核＋R 模擬的分工與 SKILL.md 規格<br/>人工決策：翻身率計算口徑、先檢核後模擬"]
+    R["② 審查（Review）<br/>AI：找出寫死路徑、依賴外部套件的風險<br/>人工決策：改用相對路徑、Python 只用內建模組"]
+    C["③ 實作（Code）<br/>AI：產生 v3.0.py、analysis_v3.0.R、SKILL.md<br/>人工決策：收斂為單一入口、檢視網頁呈現"]
+    T{"④ 測試（Test）<br/>正常完整資料＋缺檔異常<br/>結果符合預期？"}
+    F["⑤ 修正（Reflect）<br/>AI：協助定位問題、提出修正方案<br/>人工決策：判斷原因、調整根目錄解析順序"]
+    O["產出證據<br/>output/v3.0 三張圖、缺檔測試截圖"]
+    P --> R --> C --> T
+    T -- 否 --> F --> C
+    T -- 是 --> O
+```
+
 ## 二、五階段執行流程與人工決策點
 
 ### 1. 規劃（Plan）
@@ -41,6 +56,8 @@
 | 規劃與規範 | `docs/skills/qing-data-validation-and-mobility-pipeline/SKILL.md`（第 1～8 節） | 定義技能用途、適用情境、放置位置、啟用方式、限制禁止事項、失敗處理與測試紀錄 |
 | 審查與實作 | `R script/v3.0.py` | 實作專案根目錄解析與六張 CSV 品質檢核，缺檔時拋出 `FileNotFoundError` |
 | 審查與實作 | `R script/analysis_v3.0.R` | 實作 `resolve_qing_project_dir()` 與 `run_qing_v3_pipeline()` 串接檢核、模擬、統計與出圖 |
-| 實作 | `R script/game_v1.0.R`、`R script/game_v2.0.R`、`game/index.html` | 提出不同版本的程式碼，並一次擴寫和改進，最終提出 html 版互動遊戲 |
+| 實作 | `R script/game_v1.0.R`、`R script/game_v2.0.R`、`game/index.html` | 提出不同版本的程式碼，並逐版擴寫和改進，最終提出 html 版互動遊戲 |
+| 測試與修正 | `output/v3.0/python_check_before.txt`、`output/v3.0/python_check_after.txt` | Python 檢核發現 `events_3.0.csv`、`endings_3.0.csv` 有空白欄位；修正資料表後重新檢核，全部 `empty_or_NA=0` |
 | 測試與修正 | `docs/skills/qing-data-validation-and-mobility-pipeline/assets/error_test_roles_missing.png` | 缺檔異常測試實際報錯截圖，證明遇到缺檔會立即中斷流程 |
 | 測試與修正 | `output/v3.0/*.png` | 正常基準測試產出的三張統計圖表（`tier_strategy_mobility_rate_v3.0.png`、`trait_mobility_rate_v3.0.png`、`logistic_or_forest_v3.0.png`） |
+| 修正 | `R script/analysis_v3.0(No need installation).R` | 以 AI 協助將原始版改寫為只用 R 內建功能的正式版（直接呼叫電腦中的 Python 做檢核），降低他人重跑時的安裝門檻；人工比對兩版結果一致（N＝28,455、翻身率 44.09%） |
