@@ -105,7 +105,7 @@
 | R 分析 | N = 28,455；整體翻身率 44.09%；策略翻身率 All_B 57.83%、Mixed_50 41.76%、All_A 32.72%；圖表輸出到 `output/v3.0/`（3 張） |
 | Python 資料表檢核 | 6 張表全部出現 `[OK]`，`empty_or_NA=0`；各項機率加總為 1.0000；選項 A/B 不成對 0 組；勝率範圍 0.440 到 0.824 |
 
-- **隨機種子**：`seed = 3000`；每種策略模擬 10,000 局（共 30,000 局）。
+- **隨機種子與亂數方法**：`seed = 3000`；每種策略模擬 10,000 局（共 30,000 局）。亂數方法為 R 預設（`Mersenne-Twister`、`Inversion`、`Rejection`），完整環境見 [`output/sessionInfo.txt`](output/sessionInfo.txt)。
 - **數值容差**：相同 seed 與相同程式，在同一台電腦的結果完全一致。換電腦重跑時，以「翻身率到小數點後兩位與上表一致」為通過標準；我們只在 Windows 11、R 4.6.2 測試過。
 - **成本與使用限制**：全部免費，不需要帳號或 API。遊戲與資料僅供課堂學習與展示。
 - **離線備援**：
@@ -114,7 +114,7 @@
   - 結果對照：`output/v3.0/` 已附上我們跑出的圖，無法重跑時可以先對照。
   - 網頁遊戲：需要網路才能正常顯示。沒有網路時，可以看影片裡的遊戲畫面。
 - **測試方法**：非作者以下載的 ZIP 依 README 重跑，包含 Python 資料表檢核（空值、機率加總、選項 A/B 配對）與 R 分析。
-- **環境鎖定**：正式版（`analysis_v3.0(No need installation).R`）只用 R 內建功能，不需要安裝套件，所以沒有 R 的套件清單檔（`renv.lock`）。「一、資料表檢核」是在 R 裡用 reticulate 套件啟動 Python 程式，所以要先安裝 reticulate（安裝方式見該節）；Python 程式本身只用內建模組（`pathlib`、`csv`、`os`），不需要另外 `pip install`，所以沒有 `requirements.txt`。
+- **環境鎖定**：正式版（`analysis_v3.0(No need installation).R`）只用 R 內建功能，不需要安裝套件，所以沒有 R 的套件清單檔（`renv.lock`）；R 版本、作業系統與亂數方法記錄在 [`output/sessionInfo.txt`](output/sessionInfo.txt)。「一、資料表檢核」是在 R 裡用 reticulate 套件啟動 Python 程式，所以要先安裝 reticulate（安裝方式見該節）；Python 程式本身只用內建模組（`pathlib`、`csv`、`os`），不需要另外 `pip install`，說明見 [`requirements.txt`](requirements.txt)。
 
 ## 已知問題
 
