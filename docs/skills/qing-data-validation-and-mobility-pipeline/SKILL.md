@@ -16,7 +16,7 @@ description: Validate v3.0 Qing dynasty simulation CSV datasets with Python and 
 
 ## 3. 輸入與輸出規範
 * **輸入目錄與檔案**（皆以專案根目錄為基準定位，不寫死本機絕對路徑）：
-  * `R script/v3.0.py`：Python 資料品質檢核腳本（使用內建 `csv` 與 `pathlib` 模組，不依賴外部套件）。
+  * `R script/v3.0.py`：Python 資料品質檢核腳本（使用內建 `csv`、`pathlib` 與 `os` 模組，不依賴外部套件）。
   * `R script/analysis_v3.0.R`：R 管線主程式，定義 `resolve_qing_project_dir()` 與 `run_qing_v3_pipeline()`。
   * `data/v3.0/eras_3.0.csv`
   * `data/v3.0/roles_3.0.csv`
