@@ -1,77 +1,63 @@
+# AI Agent Workflow 設計與執行歷程
 
----
-name: qing-data-validation-and-mobility-pipeline
-description: Validate v3.0 Qing dynasty simulation CSV datasets with Python and run the R Monte Carlo simulation, bivariate association tests, logistic regression, and chart export pipeline for upward mobility (upward_mobile).
----
+## 一、工作流架構與協作定位
 
-# 大清盛世 v3.0 資料品質檢核與翻身率分析管線（AI Skill）
+在本專案《重生到大清盛世：我命由我不由天》v3.0 中，AI Agent 並非單次問答的工具，而是作為自動化檢核、管線串接與測試驗證的協作節點，與研究者（人工）形成分工：
 
-## 1. 名稱與用途
-* **技能名稱**：`qing-data-validation-and-mobility-pipeline`
-* **用途**：在更新或調整《重生到大清盛世：我命由我不由天》v3.0 數值設定檔後，先以 Python 執行自動化資料品質檢核，通過後再由 R 執行 30,000 筆 Monte Carlo 模擬、雙變量關聯檢定（卡方檢定與 Cramér's V）、多變量二元羅吉斯回歸，並將英文標籤圖表匯出至 `output/v3.0/`。
+- **AI 負責的任務**：依據自然語言需求與規格產生或修改資料品質檢核腳本（`v3.0.py`）、管線串接與統計分析腳本（`analysis_v3.0.R`）、技能規格書（`SKILL.md`），並在測試階段協助定位問題與提出修正方案。
+- **人工把關的任務**：構思專案腳本細節、掌握研究問題與統計定義（如翻身率 `upward_mobile` 母體排除 `G_PALACE`、保留 `END_0` 與 `END_5`）、審核跨環境路徑與防呆邏輯、決定測試隔離方式，並對最終分析結論與研究限制負責。
 
-## 2. 使用時機（適用情境）
-* 每次修改 `data/v3.0/` 底下的任何參數 CSV 檔後，準備重新跑模擬與統計分析前。
-* 每次調整翻身率（`upward_mobile`）計算規則、策略比例或隨機種子後，需要重現結果與更新圖表前。
-* 將專案移至另一台電腦或新的資料夾路徑，需驗證跨環境可重現性時。
+### 流程圖
 
-## 3. 輸入與輸出規範
-* **輸入目錄與檔案**（皆以專案根目錄為基準定位，不寫死本機絕對路徑）：
-  * `R script/v3.0.py`：Python 資料品質檢核腳本（使用內建 `csv` 與 `pathlib` 模組，不依賴外部套件）。
-  * `R script/analysis_v3.0.R`：R 管線主程式，定義 `resolve_qing_project_dir()` 與 `run_qing_v3_pipeline()`。
-  * `data/v3.0/eras_3.0.csv`
-  * `data/v3.0/roles_3.0.csv`
-  * `data/v3.0/traits_pool_3.0.csv`
-  * `data/v3.0/events_3.0.csv`
-  * `data/v3.0/choices_3.0.csv`
-  * `data/v3.0/endings_3.0.csv`
-* **輸出內容**：
-  * **Console 檢核摘要**：各表列數、欄數、空值或 `NA` 計數、機率總和（`eras_3.0`、各性別 `roles_3.0`、`traits_pool_3.0`）、`choices_3.0` 的 `(event_id, gender)` 選項 `A/B` 配對完整性與 `win_prob` 範圍、`endings_3.0` 結局代號清單。
-  * **Console 統計摘要**：全體開局樣本（N = 30,000）與可翻身分析母體（排除 `G_PALACE`，保留 `END_0` 與 `END_5`）的翻身率、各變項雙變量卡方檢定與 Cramér's V、二元羅吉斯回歸估計值與勝算比（OR）。
-  * **圖表檔案**（匯出至 `output/v3.0/`）：
-    * `tier_strategy_mobility_rate_v3.0.png`
-    * `trait_mobility_rate_v3.0.png`
-    * `logistic_or_forest_v3.0.png`
+```mermaid
+flowchart TD
+    P["① 規劃（Plan）<br/>AI：草擬 Python 檢核＋R 模擬的分工與 SKILL.md 規格<br/>人工決策：翻身率計算口徑、先檢核後模擬"]
+    R["② 審查（Review）<br/>AI：找出寫死路徑、依賴外部套件的風險<br/>人工決策：改用相對路徑、Python 只用內建模組"]
+    C["③ 實作（Code）<br/>AI：產生 v3.0.py、analysis_v3.0.R、SKILL.md<br/>人工決策：收斂為單一入口、檢視網頁呈現"]
+    T{"④ 測試（Test）<br/>正常完整資料＋缺檔異常<br/>結果符合預期？"}
+    F["⑤ 修正（Reflect）<br/>AI：協助定位問題、提出修正方案<br/>人工決策：判斷原因、調整根目錄解析順序"]
+    O["產出證據<br/>output/v3.0 三張圖、缺檔測試截圖"]
+    P --> R --> C --> T
+    T -- 否 --> F --> C
+    T -- 是 --> O
+```
 
-## 4. 執行步驟
-1. 在 RStudio 開啟 `R script/analysis_v3.0.R`（若工作目錄未指向專案，先將工作目錄設為專案根目錄或 `R script/`）。
-2. 執行整份 `R script/analysis_v3.0.R`，載入所需套件（`dplyr`、`tidyr`、`ggplot2`、`reticulate`）並定義 `resolve_qing_project_dir()` 與 `run_qing_v3_pipeline()`。
-3. 在 R Console（確認為 R 提示字元 `>`，非 Python `>>>`）執行 `res_v3 <- run_qing_v3_pipeline(n_per_strategy = 10000, seed = 3000)`。
-4. 管線自動定位專案根目錄並設定環境變數 `QING_PROJECT_ROOT`，先透過 `reticulate::source_python()` 執行 `R script/v3.0.py` 完成前置檢核，再執行 R 模擬、統計分析與圖表匯出。
+## 二、五階段執行流程與人工決策點
 
-## 5. 限制與禁止事項
-* **資料型態與範圍限制**：僅適用於結構化 v3.0 參數 CSV 表格，不直接處理非結構化文字或未經欄位對應的外部原始資料。
-* **分析母體限制**：翻身率（`upward_mobile`）預設排除 `G_PALACE`（因開局已達最高階，無向上跨階空間），並保留 `END_0`（幼年夭折）與 `END_5`（中途歸零）計入未翻身。
-* **禁止事項**：
-  * 嚴禁在缺少必要 CSV 檔案或欄位時硬行產出誤導性的統計圖表。
-  * 技能僅負責自動化資料檢核、模擬與統計計算，**不可自行宣告統計結論或因果推論正確**，所有分析解釋與研究限制仍須由研究者審核。
-* **版本說明**：本技能依「需安裝套件版」（`R script/analysis_v3.0.R`）撰寫，執行方式為步驟 3 手動呼叫 `run_qing_v3_pipeline()`。專案正式採用「不用安裝套件版」（`analysis_v3.0(No need installation).R`），該版以 Source 執行即自動完成資料檢核與統計分析，不需要步驟 3。
+### 1. 規劃（Plan）
 
-## 6. 驗證方式與失敗處理
-* **通過驗證條件**：
-  * 六張 CSV 皆印出 `[OK]` 且無缺漏必要欄位。
-  * `eras_3.0.csv`、各性別 `roles_3.0.csv`、`traits_pool_3.0.csv` 之 `prob` 總和接近 `1.0000`。
-  * `choices_3.0.csv` 檢查之 `(event_id, gender)` 配對中，`incomplete A/B pairs` 為 `0`。
-  * `output/v3.0/` 成功產生三張 PNG 圖檔且無執行階段錯誤。
-* **失敗處理規則**：
-  * 若找不到專案根目錄或任一必要 CSV 檔，立即拋出 `FileNotFoundError` 或 `stop()` 中止流程，不沿用舊圖表冒充本次結果。
-  * 若 `choices_3.0.csv` 缺少必要欄位，印出 `[WARN] choices_3.0 missing columns` 提醒並停止後續配對檢查。
-  * 若遇到 Python 精簡快取環境無 `pip` 模組，優先使用 Python 內建模組（`csv`、`pathlib`）維持檢核不中斷。
+- **執行內容**：確立 v3.0 管線採雙語言分工——由 Python 執行六張參數 CSV（`eras_3.0.csv`、`roles_3.0.csv`、`traits_pool_3.0.csv`、`events_3.0.csv`、`choices_3.0.csv`、`endings_3.0.csv`）的前置品質檢核，通過後再由 R 執行 30,000 筆 Monte Carlo 模擬、雙變量關聯檢定（卡方檢定與 Cramér's V）、多變量二元羅吉斯回歸與圖表匯出，並規劃 `SKILL.md` 規格。
+- **人工決策點**：拍板翻身率計算口徑（排除開局即頂層的 `G_PALACE`，將 `END_0` 幼年夭折與 `END_5` 中途歸零納入未翻身），並確立「先檢核、後模擬」的防呆先後順序，避免髒資料直接進入統計模型。
 
-## 7. 測試案例紀錄（含正常與異常／邊界案例）
+### 2. 審查（Review）
 
-### 測試案例 1：正常完整資料輸入（基準測試）
-* **輸入條件**：使用專案內完整的 `data/v3.0/` 六張 CSV（每策略 `10,000` 筆，共 `30,000` 筆，`seed = 3000`），於 R Console 執行 `res_v3 <- run_qing_v3_pipeline()`。
-* **預期結果**：六張 CSV 皆顯示 `[OK]`，機率總和為 `1.0000`，48 組 `(event, gender)` 配對皆完整（`incomplete A/B pairs: 0`），Console 印出雙變量檢定與羅吉斯回歸表，並在 `output/v3.0/` 生成三張圖檔。
-* **實際驗證結果**：通過。成功完成六張 CSV 品質檢核、30,000 筆模擬與統計分析，並於 `output/v3.0/` 產出 `tier_strategy_mobility_rate_v3.0.png`、`trait_mobility_rate_v3.0.png` 與 `logistic_or_forest_v3.0.png`。
+- **執行內容**：檢視跨電腦執行與環境相依性風險，排查原本寫死本機絕對路徑或依賴外部套件可能導致的執行失敗。
+- **人工決策點**：決定全面改用相對路徑定位專案根目錄，並要求 `v3.0.py` 僅使用 Python 內建模組（`csv`、`pathlib`、`os`），降低在不同電腦或精簡環境下因缺套件而卡關的風險。
 
-### 測試案例 2：異常／邊界輸入（缺少必要檔案）
-* **輸入條件**：建立獨立測試目錄 `test_qing_bad`，複製 `v3.0.py` 與 `data/v3.0/` 後移除 `roles_3.0.csv`，並於 R Console 執行 `reticulate::source_python("~/Desktop/test_qing_bad/R script/v3.0.py")`。
-* **預期結果**：缺少必要檔案時立即拋出 `FileNotFoundError` 中止執行，避免在缺漏參數下繼續跑分析。
-* **實際驗證結果**：通過。執行後正確鎖定 `test_qing_bad/data/v3.0`，在完成 `eras_3.0.csv` 檢核後偵測缺少 `roles_3.0.csv`，隨即拋出 `FileNotFoundError: Missing required file: .../test_qing_bad/data/v3.0/roles_3.0.csv` 並中斷執行。
+### 3. 實作（Code）
 
-![測試案例 2 缺檔報錯截圖](assets/error_test_roles_missing.png)
+- **執行內容**：實作 `resolve_project_root()` 與 `validate_v3_datasets()` 完成缺檔中斷、空值統計、機率總和與 `(event_id, gender)` 選項 A/B 配對檢查；在 R 端以 `run_qing_v3_pipeline()` 透過 reticulate 呼叫 Python 檢核後銜接模擬與畫圖，並同步更新網頁首頁 UI 文案與 `SKILL.md` 第 1～8 節內容。
+- **人工決策點**：要求將檢核、模擬與出圖收斂為單一入口呼叫，並親自檢視網頁首頁呈現，決定精簡頁尾文字以維持介面乾淨。
 
-## 8. 放置位置與啟用方法
-* 放置位置：`docs/skills/qing-data-validation-and-mobility-pipeline/SKILL.md`，測試截圖放同層的 `assets/` 資料夾。
-* 啟用方法：讓 AI Agent 讀取本 SKILL.md 與 `R script/v3.0.py`、`R script/analysis_v3.0.R`；當遇到第 2 節所述情境（修改參數表、調整翻身率規則、跨環境重現）時，依第 4 至 6 節的步驟與限制執行。
+### 4. 測試（Test）
+
+- **執行內容**：設計並執行兩組測試案例——正常完整資料基準測試（`n_per_strategy = 10000`、`seed = 3000`）與缺檔異常邊界測試（在隔離目錄移除 `roles_3.0.csv` 後執行檢核）。
+- **人工決策點**：刻意建立獨立測試資料夾 `test_qing_bad` 進行缺檔測試，而不是直接在正式 `data/v3.0/` 刪檔，確保正式資料與輸出不被破壞。
+
+### 5. 修正（Reflect）
+
+- **執行內容**：針對測試過程中出現的路徑搜尋誤判正式專案目錄、以及 RStudio Console 停留在 Python `>>>` 模式或 `Browse[1]>` 除錯狀態造成的指令誤植進行調整與重測。
+- **人工決策點**：從報錯輸出路徑察覺目錄搜尋優先序問題後，決定調整根目錄解析順序；完成異常測試截圖存證後，清理暫存測試目錄並重新執行正常管線確認最終產出完整。
+
+## 三、產出證據清單
+
+| 對應階段 | 產出證據名稱／位置 | 證據說明 |
+|---|---|---|
+| 規劃與規範 | `docs/skills/qing-data-validation-and-mobility-pipeline/SKILL.md`（第 1～8 節） | 定義技能用途、適用情境、放置位置、啟用方式、限制禁止事項、失敗處理與測試紀錄 |
+| 審查與實作 | `R script/v3.0.py` | 實作專案根目錄解析與六張 CSV 品質檢核，缺檔時拋出 `FileNotFoundError` |
+| 審查與實作 | `R script/analysis_v3.0.R` | 實作 `resolve_qing_project_dir()` 與 `run_qing_v3_pipeline()` 串接檢核、模擬、統計與出圖 |
+| 實作 | `R script/game_v1.0.R`、`R script/game_v2.0.R`、`game/index.html` | 提出不同版本的程式碼，並逐版擴寫和改進，最終提出 html 版互動遊戲 |
+| 測試與修正 | `output/v3.0/python_check_before.txt`、`output/v3.0/python_check_after.txt` | Python 檢核發現 `events_3.0.csv`、`endings_3.0.csv` 有空白欄位；修正資料表後重新檢核，全部 `empty_or_NA=0` |
+| 測試與修正 | `docs/skills/qing-data-validation-and-mobility-pipeline/assets/error_test_roles_missing.png` | 缺檔異常測試實際報錯截圖，證明遇到缺檔會立即中斷流程 |
+| 測試與修正 | `output/v3.0/*.png` | 正常基準測試產出的三張統計圖表（`tier_strategy_mobility_rate_v3.0.png`、`trait_mobility_rate_v3.0.png`、`logistic_or_forest_v3.0.png`） |
+| 修正 | `R script/analysis_v3.0(No need installation).R` | 以 AI 協助將原始版改寫為只用 R 內建功能的正式版（直接呼叫電腦中的 Python 做檢核），降低他人重跑時的安裝門檻；人工比對兩版結果一致（N＝28,455、翻身率 44.09%） |
