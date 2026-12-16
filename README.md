@@ -163,6 +163,7 @@ Console 應看到 `N = 28455`、`Effective mobility = 44.09%`、各因素的翻�
 | `tier_strategy_mobility_rate_v3.0.png` | 各階級、各策略的翻身率 |
 | `trait_mobility_rate_v3.0.png` | 各特質的翻身率 |
 | `logistic_or_forest_v3.0.png` | 邏輯式迴歸的勝算比（OR）森林圖 |
+| `run_qing_v3_pipeline_before_fix.pdf` | 第三版第一次完整執行的 Console 輸出（資料表修正前），結果分析依此撰寫。當時 `events_3.0.csv`、`endings_3.0.csv` 有空白欄位，修正後重跑，N 與翻身率不變；修正前後的檢核比較見 `python_check_before.txt`、`python_check_after.txt`。 |
 
 ### 玩遊戲
 遊戲為網頁版（JavaScript），請由[遊戲網站](#遊戲網站)的網址開啟。前兩版遊戲是 R 程式（`R script/game_v1.0.R`、`game_v2.0.R`），僅作為版本紀錄。
@@ -178,7 +179,7 @@ Console 應看到 `N = 28455`、`Effective mobility = 44.09%`、各因素的翻�
 
 - 資料表（`data/v3.0/`）是遊戲用的參數，不是外部下載的資料集。內容由組員與 AI 協作產生：AI 協助產生劇情、選項與參數的草稿，組員依史實檢查與調整。AI 的使用紀錄見 [`docs/AI_usage_log.md`](docs/AI_usage_log.md)。
 - 參數分兩類：「史料＋出處」與「設計假設」。史料出處（朝代、角色、事件、選項）整理成歷史考證資料，放在書面報告最後面（`report/`）；完整表格見 [`docs/historical_check.xlsx`](docs/historical_check.xlsx)。尚未查證的一律視為設計假設。
-- 本專案使用的第三方素材與授權，見 [`docs/license_list.md`](docs/license_list.md)。
+- 本專案使用的第三方素材與授權，見 [docs/license_list.docx](docs/license_list.docx)。
 - 資料全部可公開，沒有受限資料，因此不需要另外提供取得程序或合成示例。
 
 ## 協作規則
