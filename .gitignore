@@ -1,0 +1,17 @@
+# R
+.Rhistory
+.RData
+.Rproj.user/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# 密碼與環境設定
+.env
+
+# 系統與暫存檔
+.DS_Store
+Thumbs.db
+~$*
