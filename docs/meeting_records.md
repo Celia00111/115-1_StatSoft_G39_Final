@@ -327,7 +327,7 @@
    - 負責人：呂思勤
    - 期限：12/12
    - 檢查人：謝佳渝
-   - 成果連結（GitHub 路徑）：docs/AI_usage_log.md
+   - 成果連結（GitHub 路徑）：docs/AI_usage_log.docx
 3. 報告：痛點、參考資料修改
    - 負責人：黃俞嘉
    - 期限：12/12
