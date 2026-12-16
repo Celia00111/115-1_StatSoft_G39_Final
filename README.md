@@ -56,7 +56,7 @@
 | `data/v3.0/` | 第三版（最終版）遊戲的 6 張資料表（`*_3.0.csv`） |
 | `R script/` | R 與 Python 程式：`analysis_v3.0(No need installation).R`（正式版，最終版模擬與統計分析）、`analysis_v3.0.R`（原始版，需安裝套件）、`v3.0.py`（Python 資料表檢核）、`game_v1.0.R`、`game_v2.0.R`（前兩版 R 遊戲，僅作版本紀錄） |
 | `output/v1.0/`、`output/v2.0/`、`output/v3.0/` | 各版本的分析結果；v3.0 含 R 分析輸出的數據和圖，以及資料表修正前後的 Python 檢核輸出（`python_check_before.txt`、`python_check_after.txt`） |
-| `docs/` | 會議記錄、AI 使用紀錄（含 vibe coding)、AI workflow、簡單基準與驗證案例、提案表、分工表、資料字典、資料表與程式版本變化、授權清單、重跑紀錄、GitHub 操作手冊、歷史考證 Excel，另有 `skills/` 放 AI skill 文件  |
+| `docs/` | 會議記錄、AI 使用紀錄（含 vibe coding)、除錯紀錄、AI workflow、簡單基準與驗證案例、提案表、分工表、資料字典、資料表與程式版本變化、授權清單、重跑紀錄、GitHub 操作手冊、歷史考證 Excel，另有 `skills/` 放 AI skill 文件  |
 | `report/` | 期末報告（Word 與 PDF） |
 | `slides/` | 期末簡報（PPTX 與 PDF） |
 | `video/` | 影片連結、字幕與文字稿 |
@@ -183,7 +183,7 @@ Console 應看到 `N = 28455`、`Effective mobility = 44.09%`、各因素的翻�
 
 ## 資料來源與授權
 
-- 資料表（`data/v3.0/`）是遊戲用的參數，不是外部下載的資料集。內容由組員與 AI 協作產生：AI 協助產生劇情、選項與參數的草稿，組員依史實檢查與調整。AI 的使用紀錄見 [`docs/AI_usage_log.md`](docs/AI_usage_log.md)。
+- 資料表（`data/v3.0/`）是遊戲用的參數，不是外部下載的資料集。內容由組員與 AI 協作產生：AI 協助產生劇情、選項與參數的草稿，組員依史實檢查與調整。AI 的使用紀錄見 [`docs/AI_usage_log.docx`](docs/AI_usage_log.docx)。
 - 參數分兩類：「史料＋出處」與「設計假設」。史料出處（朝代、角色、事件、選項）整理成歷史考證資料，放在書面報告最後面（`report/`）；完整表格見 [`docs/historical_check.xlsx`](docs/historical_check.xlsx)。尚未查證的一律視為設計假設。
 - 本專案使用的第三方素材與授權，見 [docs/license_list.docx](docs/license_list.docx)。
 - 資料全部可公開，沒有受限資料，因此不需要另外提供取得程序或合成示例。
