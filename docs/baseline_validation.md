@@ -24,7 +24,7 @@
 | T01 | 計算（正常） | 特質機率總和，手算 4×0.13＋4×0.12＝1.00 | v3.0.py 輸出 1.0000，見本檔第二節 | 通過 |
 | T02 | 資料（正常） | 6 張表無空值、機率加總為 1、A/B 選項成對 | 修正前 `events_3.0.csv` 24 格、`endings_3.0.csv` 77 格空白；修正後全部 `empty_or_NA=0`，見 `output/v3.0/python_check_before.txt`、`python_check_after.txt` | 修正後通過 |
 | T03 | 邊界／異常 | 刪除 `roles_3.0.csv`，程式應停止並提示缺少檔案 | 出現 `FileNotFoundError` 並中斷，見 SKILL.md 第 7 節測試案例 2 | 通過 |
-| T04 | 失敗情境 | 在 ZIP 預覽視窗直接執行，程式應提示找不到專案資料夾 | 出現 `Cannot locate project root`；README「常見錯誤」已加入處理方式，見除錯紀錄 ERR-28 | 通過 |
+| T04 | 失敗情境 | 在 ZIP 預覽視窗直接執行，程式應提示找不到專案資料夾 | 出現 `Cannot locate project root`；README「常見錯誤」已加入處理方式，見docs/debug_log.docx ERR-28 | 通過 |
 | T05 | 統計 | 三種策略翻身率的 95% 信賴區間 | All_B 56.84%–58.82%、Mixed_50 40.77%–42.75%、All_A 31.77%–33.66%，三者不重疊，見本檔第一節 | 通過 |
 | T06 | 重現 | 非作者照 README 重跑，N＝28,455、翻身率 44.09% | 結果一致，見 `docs/repro_test_log.md` | 通過 |
 | T07 | 系統 | 開啟遊戲網址，完整玩一局（抽身分、8 關、結局），不應出現錯誤畫面 | 12/16 在 Windows 11 電腦完整玩一局，未出現錯誤；組員在開發期間也多次完整遊玩 | 通過 |
