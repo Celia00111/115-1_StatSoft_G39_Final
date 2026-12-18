@@ -2,10 +2,10 @@ Python 資料表檢核：修正後（12/09）
 測試者：謝佳渝　環境：Windows、R 4.6.2
 資料版本：重新下載的 ZIP（資料夾 (3)），已清除空白列與空欄
 
-> setwd("C:/Users/s9181/Downloads/115-1_StatSoft_G0-_Final-main (3)/115-1_StatSoft_G0-_Final-main")
+> setwd("<專案資料夾>")
 > Sys.setenv(QING_PROJECT_ROOT = getwd())
 > reticulate::source_python("R script/v3.0.py")
-=== v3.0 CSV Quality Check | Dir: C:\Users\s9181\Downloads\115-1_StatSoft_G0-_Final-main (3)\115-1_StatSoft_G0-_Final-main\data\v3.0 ===
+=== v3.0 CSV Quality Check | Dir: <專案資料夾>\data\v3.0 ===
 
 [OK] eras_3.0.csv           | rows=   3, cols= 4, empty_or_NA=0
 [OK] roles_3.0.csv          | rows=  16, cols= 7, empty_or_NA=0
