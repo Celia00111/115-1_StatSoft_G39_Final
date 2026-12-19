@@ -34,11 +34,12 @@
 
 | 檔案或資料夾 | 實際製作者 | 對應 Issue |
 |---|---|---|
-| `R script/analysis_v3.0(No need installation).R` | 劉政鑫 |  |
-| `R script/analysis_v3.0.R` | 呂思勤 | ＿＿ |
-| `R script/game_v1.0.R`、`game_v2.0.R` | 呂思勤 | ＿＿ |
-| `R script/v3.0.py` | 呂思勤 | ＿＿ |
-| `data/v1.0/`、`data/v2.0/`（CSV） | 呂思勤 | ＿＿ |
-| `data/v3.0/`（CSV） | 呂思勤；歷史考證與標註：黃俞嘉（進行中） | ＿＿ |
+| `R script/analysis_v3.0(No need installation).R` | 劉政鑫 | #16 |
+| `R script/analysis_v3.0.R` | 呂思勤 | #16 |
+| `R script/game_v1.0.R`、`game_v2.0.R` | 呂思勤 | #9 |
+| `R script/v3.0.py` | 呂思勤 | #26 |
+| `data/v1.0/`、`data/v2.0/`、`data/v3.0/`（CSV） | 呂思勤 | #9 |
+| `output/v1.0/`、`output/v2.0/`、`output/v3.0/`（程式執行結果） | 呂思勤 | #16、#26 |
+| `docs/ai_workflow.md`（兩筆「Update ai_workflow.md」的內容） | 呂思勤 | #1 |
 
-
+其他代為上傳的檔案，commit message 已寫明「代○○上傳」，不另列。
