@@ -7,7 +7,7 @@
   3. 測試與 AI 協作：劉政鑫
   4. 整合與溝通：謝佳渝
 - **提案日期**：115 年 11 月 26 日
-- **GitHub 或工作區**：[GitHub](https://github.com/Celia00111/115-1_StatSoft_G10-_Final)
+- **GitHub 或工作區**：[GitHub](https://github.com/Celia00111/115-1_StatSoft_G39-_Final)
 
 ---
 
