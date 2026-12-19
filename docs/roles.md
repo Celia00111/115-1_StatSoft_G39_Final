@@ -1,6 +1,6 @@
 # 分工表
 
-> 注意:下表只是大致分工,組員之間會互相協助。每項工作實際由誰完成、由誰查證,以 [Issues]([../../issues](https://github.com/Celia00111/115-1_StatSoft_G10-_Final/issues)) 的認領與查證紀錄為準。
+> 注意:下表只是大致分工,組員之間會互相協助。每項工作實際由誰完成、由誰查證,以 [Issues](https://github.com/Celia00111/115-1_StatSoft_G39_Final/issues) 的認領與查證紀錄為準。
 
 ## 一、工作角色
 
@@ -22,7 +22,7 @@
 | 全員 | 影片錄製（分段同簡報）<br>各自的 AI 使用紀錄<br>授權清單 | #22<br>#28<br>#24 |
 
 ## 三、進行中與待辦
-見 [Issues]([../../issues](https://github.com/Celia00111/115-1_StatSoft_G10-_Final/issues))。
+見 [Issues](https://github.com/Celia00111/115-1_StatSoft_G39_Final/issues)。
 
 ## 四、說明
 - 查證人需在 Issue 留言確認後,該項才算完成。
