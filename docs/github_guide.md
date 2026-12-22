@@ -1,6 +1,6 @@
 # GitHub 操作教學
 
-Repo 網址:https://github.com/Celia00111/115-1_StatSoft_G39-_Final
+Repo 網址:https://github.com/Celia00111/115-1_StatSoft_G39_Final
 
 ## 先搞懂三個詞
 
