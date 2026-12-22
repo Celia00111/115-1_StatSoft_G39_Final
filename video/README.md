@@ -2,4 +2,4 @@
 
 影片連結🔗：https://infostat.nccu.edu.tw/StatSoft115/39/media/G39_video.mp4
 
-文字稿：https://infostat.nccu.edu.tw/StatSoft115/39/media/G39_transcript.txt
+- 文字稿：[G39_transcript.txt](G39_transcript.txt)
