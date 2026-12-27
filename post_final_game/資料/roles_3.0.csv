@@ -1,0 +1,17 @@
+﻿role_id,gender,tier_group,role_name,init_status,infant_death_prob,prob
+R_M1,M,G_COMMON,江南佃農子弟,6,0.24,0.3
+R_M2,M,G_COMMON,直隸寒門童生,7,0.2,0.23
+R_M3,M,G_URBAN,京師布莊學徒,9,0.15,0.16
+R_M4,M,G_URBAN,徽州鹽商少東,11,0.12,0.12
+R_M5,M,G_ELITE,翰林院清流庶吉士,13,0.1,0.08
+R_M6,M,G_ELITE,八旗佐領世家子,14,0.1,0.06
+R_M7,M,G_PALACE,內務府包衣管領,14,0.09,0.03
+R_M8,M,G_PALACE,近支宗室貝勒府公子,16,0.09,0.02
+R_F1,F,G_COMMON,華北織布農家女,6,0.24,0.3
+R_F2,F,G_COMMON,湖廣采茶民女,7,0.21,0.23
+R_F3,F,G_URBAN,蘇州繡坊女紅,9,0.15,0.16
+R_F4,F,G_URBAN,揚州書香門第千金,11,0.13,0.12
+R_F5,F,G_ELITE,督撫衙門嫡出小姐,13,0.11,0.08
+R_F6,F,G_ELITE,滿洲鑲黃旗秀女,14,0.1,0.06
+R_F7,F,G_PALACE,儲秀宮掌事女官,14,0.09,0.03
+R_F8,F,G_PALACE,親王府和碩格格,16,0.09,0.02
